@@ -9,6 +9,6 @@ public class Item {
     private int id;
     private String name;
     private String description;
-    private int price;
+    private double price;
     private int stock;
 }
