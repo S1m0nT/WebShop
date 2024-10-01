@@ -53,7 +53,7 @@ public class ItemDAO {
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
-            pstmt.setInt(3, item.getPrice());
+            pstmt.setDouble(3, item.getPrice());
             pstmt.setInt(4, item.getStock());
             pstmt.executeUpdate();
         } catch (SQLException e) {
@@ -94,7 +94,7 @@ public class ItemDAO {
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
-            pstmt.setInt(3, item.getPrice());
+            pstmt.setDouble(3, item.getPrice());
             pstmt.setInt(4, item.getStock());
             pstmt.setInt(5, item.getId());
             pstmt.executeUpdate();
