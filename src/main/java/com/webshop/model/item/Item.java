@@ -1,5 +1,4 @@
-package item;
-
+package com.webshop.model.item;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
