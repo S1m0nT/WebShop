@@ -16,7 +16,7 @@ public class UserServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        this.userService = new UserServiceImpl(new UserDAO() );
+        this.userService = new UserServiceImpl(new UserDAO());
     }
 
     @Override
@@ -40,14 +40,13 @@ public class UserServlet extends HttpServlet {
         try {
             String username = request.getParameter("username");
             String passwordHash = request.getParameter("passwordHash");
-            UserRole userRole = UserRole.valueOf( request.getParameter("role") );
+            UserRole userRole = UserRole.valueOf(request.getParameter("role"));
 
             User newUser = new User(0, username, passwordHash, userRole);
             userService.addUser(newUser);
             response.sendRedirect("users");
 
-        }
-        catch (SQLException e) {
+        } catch (SQLException e) {
             throw new ServletException("Database error: " + e.getMessage(), e);
         }
     }
