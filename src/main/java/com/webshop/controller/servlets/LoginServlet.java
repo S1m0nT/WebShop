@@ -2,7 +2,7 @@ package com.webshop.controller.servlets;
 
 import com.webshop.model.user.User;
 import com.webshop.model.user.UserDAO;
-import com.webshop.model.utils.DatabaseConnection;  // Importera DatabaseConnection
+import com.webshop.model.utils.DatabaseConnection; // Importera DatabaseConnection
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -34,7 +34,7 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("user", user);
 
                 // Redirect if needed (could be nice to have)
-                //response.sendRedirect("home.jsp");
+                response.sendRedirect("home.jsp");
             } else {
                 // Felmeddelande vid misslyckad inloggning
                 response.sendRedirect("login.jsp?error=1");

@@ -28,7 +28,7 @@ public class ItemServlet extends HttpServlet {
         try {
             List<Item> items = itemService.getAllItems();
             request.setAttribute("items", items);
-            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/items.jsp");
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/home.jsp");
             dispatcher.forward(request, response);
 
         } catch (SQLException e) {
