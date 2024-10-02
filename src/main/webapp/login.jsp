@@ -34,10 +34,15 @@
             </div>
         </form>
 
-        <!-- Error message -->
-        <c:if test="${param.error == '1'}">
+        <!-- Error message scriptlet: Check if param.error is "1" -->
+        <%
+            String errorParam = request.getParameter("error");
+            if ("1".equals(errorParam)) {
+        %>
             <p class="mt-4 text-red-500 text-center">Invalid username or password. Please try again.</p>
-        </c:if>
+        <%
+            }
+        %>
     </div>
 
 </body>
