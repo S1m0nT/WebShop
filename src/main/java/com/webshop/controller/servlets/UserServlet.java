@@ -6,6 +6,7 @@ import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
 
 import java.io.IOException;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -13,10 +14,11 @@ import java.util.List;
 public class UserServlet extends HttpServlet {
 
     private UserService userService;
+    private Connection conn;
 
     @Override
     public void init() throws ServletException {
-        this.userService = new UserServiceImpl(new UserDAO());
+        this.userService = new UserServiceImpl(new UserDAO(conn));
     }
 
     @Override

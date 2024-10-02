@@ -7,6 +7,11 @@ import java.sql.SQLException;
 
 public class UserDAO {
     private static final String URL = "jdbc:sqlite:database/webshop.db"; // Path to your SQLite database
+    private Connection conn;
+
+    public UserDAO( Connection conn ) {
+        this.conn = conn;
+    }
 
     private Connection connect() {
         Connection conn = null;
