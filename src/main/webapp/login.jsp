@@ -1,25 +1,44 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-<h2>Login to Webshop</h2>
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
 
-<!-- Simple login form -->
-<form action="login" method="post">
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" required><br><br>
+    <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-center text-blue-600">Login to Webshop</h2>
+        <form action="login" method="post" class="mt-8 space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <input type="text" id="username" name="username" 
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                       required>
+            </div>
 
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" required><br><br>
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="password" name="password" 
+                       class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" 
+                       required>
+            </div>
 
-    <button type="submit">Login</button>
-</form>
+            <div>
+                <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors">
+                    Login
+                </button>
+            </div>
+        </form>
 
-<!-- Display an error message if login fails -->
-<c:if test="${param.error == '1'}">
-    <p style="color:red;">Invalid username or password. Please try again.</p>
-</c:if>
+        <!-- Error message -->
+        <c:if test="${param.error == '1'}">
+            <p class="mt-4 text-red-500 text-center">Invalid username or password. Please try again.</p>
+        </c:if>
+    </div>
+
 </body>
 </html>
