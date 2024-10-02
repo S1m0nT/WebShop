@@ -6,30 +6,35 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static String url = "jdbc:sqlite:database/webshop.db";
+    //TODO: Check if this is correct link for u
+    private static String URL = "jdbc:sqlite:main/java/webapp/WEB-INF/database/webshop.db";
+    //private static final String URL = System.getenv("DB_PATH");
+
     private Connection conn;
 
     public Connection connect( ) {
-        this.conn = null;
+        try {
+            if ( this.conn == null || this.conn.isClosed( ) ) {
+                // For some reason, need to download sqlite
+                Class.forName( "org.sqlite.JDBC" );
 
-        try{
-            this.conn = DriverManager.getConnection( url );
-            System.out.println("Successfully logged in" );
-        } catch ( SQLException e ) {
-            System.out.println(e.getMessage() );
+                this.conn = DriverManager.getConnection( URL );
+                System.out.println( "Successfully connected to the database." );
+            }
+        } catch ( SQLException | ClassNotFoundException e ) {
+            System.out.println( "Error connecting to the database: " + e.getMessage( ) );
         }
-
-        return conn;
+        return this.conn;
     }
 
-    public void disconnect( ){
+    public void disconnect( ) {
         try {
-            if(this.conn != null && !this.conn.isClosed()){
-                this.conn.close();
-                System.out.println("Connection is closed." );
+            if ( this.conn != null && !this.conn.isClosed( ) ) {
+                this.conn.close( );
+                System.out.println( "Connection is closed." );
             }
         } catch ( SQLException e ) {
-            System.out.println(e.getMessage() );
+            System.out.println( "Error closing the connection: " + e.getMessage( ) );
         }
     }
 }

@@ -1,5 +1,8 @@
 package com.webshop.model.item;
 
+import com.webshop.model.utils.DatabaseConnection;
+import lombok.AllArgsConstructor;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -7,19 +10,10 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
 public class ItemDAO {
-    private static final String URL = "jdbc:sqlite:database/webshop.db"; // Path to your SQLite database file
 
-    // 1. Establish a database connection
-    private Connection connect() {
-        Connection conn = null;
-        try {
-            conn = DriverManager.getConnection(URL); // SQLite connection
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-        return conn;
-    }
+    private final DatabaseConnection dbConnection;
 
     // Execute SQL file to create the table
     public void createTableFromSQLFile(String sqlFilePath) {
@@ -36,7 +30,7 @@ public class ItemDAO {
         }
 
         // Execute the SQL
-        try (Connection conn = this.connect();
+        try (Connection conn = this.dbConnection.connect();
                 Statement stmt = conn.createStatement()) {
             stmt.execute(sqlBuilder.toString());
             System.out.println("Table created or already exists.");
@@ -49,7 +43,7 @@ public class ItemDAO {
     public void insertItem(Item item) {
         String sql = "INSERT INTO Item(name, description, price, stock) VALUES(?, ?, ?, ?)";
 
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
@@ -66,7 +60,7 @@ public class ItemDAO {
         String sql = "SELECT * FROM Item";
         List<Item> itemList = new ArrayList<>();
 
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 Statement stmt = conn.createStatement();
                 ResultSet rs = stmt.executeQuery(sql)) {
 
@@ -90,7 +84,7 @@ public class ItemDAO {
     public void updateItem(Item item) {
         String sql = "UPDATE Item SET name = ?, description = ?, price = ?, stock = ? WHERE id = ?";
 
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
@@ -107,7 +101,7 @@ public class ItemDAO {
     public void deleteItem(int id) {
         String sql = "DELETE FROM Item WHERE id = ?";
 
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
@@ -121,7 +115,7 @@ public class ItemDAO {
         String sql = "SELECT * FROM Item WHERE id = ?";
         Item item = null;
 
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             ResultSet rs = pstmt.executeQuery();

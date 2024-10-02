@@ -1,32 +1,24 @@
 package com.webshop.model.user;
 
+import com.webshop.model.utils.DatabaseConnection;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class UserDAO {
     private static final String URL = "jdbc:sqlite:database/webshop.db"; // Path to your SQLite database
-    private Connection conn;
-
-    public UserDAO( Connection conn ) {
-        this.conn = conn;
-    }
-
-    private Connection connect() {
-        Connection conn = null;
-        try {
-            conn = DriverManager.getConnection(URL);
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
-        }
-        return conn;
-    }
+    private DatabaseConnection dbConnection;
 
     // Method to create a user
     public void createUser(String username, String role) {
         String sql = "INSERT INTO User(username, role) VALUES(?,?)";
-        try (Connection conn = this.connect();
+        try (Connection conn = dbConnection.connect( );
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             pstmt.setString(2, role);

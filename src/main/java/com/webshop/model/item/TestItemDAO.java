@@ -1,16 +1,29 @@
 package com.webshop.model.item;
 
+import com.webshop.model.utils.DatabaseConnection;
+import java.io.File;
 import java.util.List;
 
 /**
  * Test class to see the functionality of the database
  */
 public class TestItemDAO {
+    private final DatabaseConnection dbConnection;
+
+    public TestItemDAO() {
+        this.dbConnection = new DatabaseConnection();
+    }
+
     public static void main(String[] args) {
-        ItemDAO itemDAO = new ItemDAO();
+        TestItemDAO testItemDAO = new TestItemDAO();
+        testItemDAO.runTests();
+    }
+
+    public void runTests() {
+        ItemDAO itemDAO = new ItemDAO(dbConnection);
 
         // 1. Load and execute the SQL file to create the table
-        String sqlFilePath = "database/schema.sql";
+        String sqlFilePath = "src/main/webapp/WEB-INF/database/schema.sql";
         itemDAO.createTableFromSQLFile(sqlFilePath);
 
         // 2. Insert an Item
