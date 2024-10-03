@@ -23,40 +23,12 @@ public class DatabaseConnection {
                 Class.forName( "org.sqlite.JDBC" );
 
                 this.conn = DriverManager.getConnection( URL );
-                initDatabase(  );
                 System.out.println( "Successfully connected to the database." );
             }
         } catch ( SQLException | ClassNotFoundException e ) {
             System.out.println( "Error connecting to the database: " + e.getMessage( ) );
         }
         return this.conn;
-    }
-
-    public void initDatabase() {
-
-        // Read SQL file
-        StringBuilder sqlBuilder = new StringBuilder();
-        try (BufferedReader br = new BufferedReader(new FileReader(URL))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                sqlBuilder.append(line).append("\n");
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading SQL file: " + e.getMessage());
-            return;
-        }
-
-        try (Statement stmt = this.conn.createStatement()) {
-            String[] sqlStatements = sqlBuilder.toString().split(";");
-            for (String sql : sqlStatements) {
-                if (!sql.trim().isEmpty()) {
-                    stmt.execute(sql.trim());
-                }
-            }
-            System.out.println("Database initialized successfully with SQL file.");
-        } catch (SQLException e) {
-            System.out.println("Error executing SQL: " + e.getMessage());
-        }
     }
 
     public void disconnect( ) {
