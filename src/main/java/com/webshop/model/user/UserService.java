@@ -5,16 +5,14 @@ import java.util.List;
 
 public interface UserService {
 
-    //getUserById
     User findUserByUsername(String username) throws SQLException;
 
     List<User> getAllUsers() throws SQLException;
 
-    void addUser(User user) throws SQLException;
+    void addUser(String username, String password) throws SQLException;
+
+    boolean authenticateUser(String username, String password);
 
     // Maybe delete user aswell?
-
-    // Verify login with hash?
-
 
 }

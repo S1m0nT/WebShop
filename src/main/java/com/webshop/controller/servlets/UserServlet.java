@@ -1,7 +1,6 @@
 package com.webshop.controller.servlets;
 
 import com.webshop.model.user.*;
-import com.webshop.model.utils.DatabaseConnection;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -9,7 +8,6 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
 import java.io.IOException;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -41,20 +39,19 @@ public class UserServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost( HttpServletRequest request, HttpServletResponse response )
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
         try {
-            String username = request.getParameter( "username" );
-            String passwordHash = request.getParameter( "passwordHash" );
-            UserRole userRole = UserRole.valueOf( request.getParameter( "role" ) );
-
-            User newUser = new User( 0, username, passwordHash, userRole );
-            userService.addUser( newUser );
-            response.sendRedirect( "users" );
-
-        } catch ( SQLException e ) {
-            throw new ServletException( "Database error: " + e.getMessage( ), e );
+            userService.addUser(username, password);
+            response.sendRedirect("home.jsp");
+        } catch (SQLException e) {
+            response.sendRedirect("register.jsp?error=1");
         }
     }
+
 
 }

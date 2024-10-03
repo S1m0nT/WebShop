@@ -1,14 +1,17 @@
 package com.webshop.model.user;
 
+import com.webshop.model.utils.CryptoUtils;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
 import java.sql.SQLException;
 import java.util.List;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class UserServiceImpl implements UserService{
-    private UserDAO userDAO;
 
-    public UserServiceImpl( UserDAO userDAO ) {
-        this.userDAO = userDAO;
-    }
+    private UserDAO userDAO = new UserDAO();
 
     @Override
     public User findUserByUsername( String username ) throws SQLException {
@@ -21,7 +24,24 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void addUser( User user ) throws SQLException {
-        userDAO.createUser( user.getUsername(), String.valueOf( user.getUserRole() ) );
+    public void addUser(String username, String password) throws SQLException {
+        UserRole defaultRole = UserRole.CUSTOMER;
+        userDAO.createUser(username, password, defaultRole);
     }
+
+    public boolean authenticateUser(String username, String password) {
+        User user = userDAO.getUserByUsername(username);
+
+        if (user != null) {
+            return CryptoUtils.verifyPassword(password, user.getPasswordHash());
+        } else {
+            System.out.println("User not found for username: " + username);
+        }
+
+        return false;
+    }
+
+
+
+
 }
