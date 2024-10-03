@@ -34,6 +34,15 @@
             </div>
         </form>
 
+        <div class="mt-4 text-center">
+            <form action="register.jsp" method="get">
+                <button type="submit"
+                        class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">
+                    Register User
+                </button>
+            </form>
+        </div>
+
         <!-- Error message scriptlet: Check if param.error is "1" -->
         <%
             String errorParam = request.getParameter("error");
