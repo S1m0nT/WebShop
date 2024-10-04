@@ -2,6 +2,7 @@ package com.webshop.model.item;
 
 import com.webshop.model.utils.DatabaseConnection;
 import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -11,9 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @AllArgsConstructor
+@NoArgsConstructor
 public class ItemDAO {
 
-    private final DatabaseConnection dbConnection;
+    private DatabaseConnection dbConnection = new DatabaseConnection();
 
     // Execute SQL file to create the table
     public void createTableFromSQLFile(String sqlFilePath) {

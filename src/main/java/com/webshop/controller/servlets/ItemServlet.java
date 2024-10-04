@@ -4,7 +4,6 @@ import com.webshop.model.item.Item;
 import com.webshop.model.item.ItemDAO;
 import com.webshop.model.item.ItemService;
 import com.webshop.model.item.ItemServiceImpl;
-import com.webshop.model.utils.DatabaseConnection;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -18,16 +17,13 @@ import java.util.List;
 @WebServlet("/items")
 @AllArgsConstructor
 @NoArgsConstructor
-
 public class ItemServlet extends HttpServlet {
 
     private ItemService itemService;
-    private DatabaseConnection dbConn;
 
     @Override
     public void init() throws ServletException {
-        this.dbConn = new DatabaseConnection();
-        this.itemService = new ItemServiceImpl(new ItemDAO(dbConn));
+        this.itemService = new ItemServiceImpl(  );
     }
 
     @Override

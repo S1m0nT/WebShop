@@ -1,16 +1,16 @@
 package com.webshop.model.item;
 
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
 import java.sql.*;
-import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
+@NoArgsConstructor
 public class ItemServiceImpl implements ItemService {
 
-    private ItemDAO itemDAO;
-
-    public ItemServiceImpl(ItemDAO itemDAO) {
-        this.itemDAO = itemDAO;
-    }
+    private ItemDAO itemDAO = new ItemDAO(  );
 
     @Override
     public List<Item> getAllItems() throws SQLException {

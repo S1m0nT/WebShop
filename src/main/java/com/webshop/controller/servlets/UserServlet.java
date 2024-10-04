@@ -20,7 +20,7 @@ public class UserServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        this.userService = new UserServiceImpl(new UserDAO());
+        this.userService = new UserServiceImpl();
     }
 
     @Override
