@@ -43,11 +43,6 @@
                         Show All Products
                     </button>
                 </form>
-
-                <a href="${pageContext.request.contextPath}/admin/manageUsers"
-                   class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                    Manage Users
-                </a>
             </div>
 
 
