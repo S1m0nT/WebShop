@@ -12,7 +12,6 @@
 <div class="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
     <h2 class="text-2xl font-bold text-center text-green-600">Create Your Account</h2>
     <form action="register" method="post" class="mt-8 space-y-6">
-        <!-- Username input -->
         <div>
             <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
             <input type="text" id="username" name="username"
@@ -35,12 +34,22 @@
         </div>
     </form>
 
-    <!-- Error message display (optional) -->
+    <!-- Error and success message display -->
     <%
         String errorParam = request.getParameter("error");
+        String successParam = request.getParameter("success");
+
         if ("1".equals(errorParam)) {
     %>
-    <p class="mt-4 text-red-500 text-center">Registration failed. Please try again.</p>
+    <p class="mt-4 text-red-500 text-center">An error occurred. Please try again.</p>
+    <%
+    } else if ("2".equals(errorParam)) {
+    %>
+    <p class="mt-4 text-red-500 text-center">Username is already taken. Please choose another one.</p>
+    <%
+    } else if ("1".equals(successParam)) {
+    %>
+    <p class="mt-4 text-green-500 text-center">Account created successfully!</p>
     <%
         }
     %>

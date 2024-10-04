@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 @WebServlet("/register")
-public class RegisterServlet extends HttpServlet {
+public class RegisterUserServlet extends HttpServlet {
 
     private UserService userService;
 
@@ -31,8 +31,12 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
 
         try {
-            userService.addUser(username, password);
-            response.sendRedirect("home.jsp");
+            System.out.println("Attempting to add user from servlet" );
+            if(userService.addUser(username, password)){
+                response.sendRedirect("register.jsp?success=1");
+            } else{
+                response.sendRedirect("register.jsp?error=2");
+            }
         } catch (SQLException e) {
             response.sendRedirect("register.jsp?error=1");
         }

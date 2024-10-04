@@ -9,7 +9,7 @@ public interface UserService {
 
     List<User> getAllUsers() throws SQLException;
 
-    void addUser(String username, String password) throws SQLException;
+    boolean addUser(String username, String password) throws SQLException;
 
     User authenticateUser(String username, String password);
 

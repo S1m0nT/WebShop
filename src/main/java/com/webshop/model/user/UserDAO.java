@@ -16,9 +16,15 @@ public class UserDAO {
     private DatabaseConnection dbConnection = new DatabaseConnection( );
 
     // Method to create a user
-    public void createUser( String username, String password, UserRole role ) {
+    public boolean createUser( String username, String password, UserRole role ) throws SQLException {
 
-        String sql = "INSERT INTO User(username, password, role) VALUES(?,?,?)";
+        if(isUsernameTaken( username )){
+            System.out.println("Username already taken" );
+            return false;
+        }
+
+
+        String sql = "INSERT INTO User(username, password_hash, role) VALUES(?,?,?)";
 
         try ( Connection conn = dbConnection.connect( );
               PreparedStatement pstmt = conn.prepareStatement( sql ) ) {
@@ -32,8 +38,25 @@ public class UserDAO {
             pstmt.executeUpdate( );
 
             System.out.println( "User created successfully!" );
+            return true;
         } catch ( SQLException e ) {
             System.out.println( "Error creating user: " + e.getMessage( ) );
+            return false;
+        }
+    }
+
+    private boolean isUsernameTaken(String username) throws SQLException{
+        String query = "SELECT COUNT(*) FROM User WHERE username = ?";
+
+        try(Connection conn = dbConnection.connect( );
+            PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+                pstmt.setString(1, username);
+                ResultSet rs = pstmt.executeQuery();
+                rs.next();
+                int count = rs.getInt(1);
+
+                return count > 0;
         }
     }
 

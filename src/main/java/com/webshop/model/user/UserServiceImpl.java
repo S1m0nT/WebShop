@@ -24,14 +24,14 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void addUser(String username, String password) throws SQLException {
-        UserRole defaultRole = UserRole.CUSTOMER;
-        userDAO.createUser(username, password, defaultRole);
+    public boolean addUser(String username, String password) throws SQLException {
+        return userDAO.createUser(username, password, UserRole.CUSTOMER);
     }
 
     public User authenticateUser(String username, String password) {
         User user = userDAO.getUserByUsername(username);
 
+        //TODO: Move this to userDAO
         if (user != null) {
             boolean isPasswordValid =  CryptoUtils.verifyPassword(password, user.getPasswordHash());
             if(isPasswordValid){
