@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet( "/users" )
+@WebServlet("/users")
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserServlet extends HttpServlet {
@@ -19,22 +19,22 @@ public class UserServlet extends HttpServlet {
     private UserService userService;
 
     @Override
-    public void init( ) throws ServletException {
-        this.userService = new UserServiceImpl( new UserDAO(  ) );
+    public void init() throws ServletException {
+        this.userService = new UserServiceImpl(new UserDAO());
     }
 
     @Override
-    protected void doGet( HttpServletRequest request, HttpServletResponse response )
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List< User > users = userService.getAllUsers( );
-            request.setAttribute( "users", users );
-            RequestDispatcher dispatcher = request.getRequestDispatcher( "users.jsp" );
-            dispatcher.forward( request, response );
+            List<User> users = userService.getAllUsers();
+            request.setAttribute("users", users);
+            RequestDispatcher dispatcher = request.getRequestDispatcher("users.jsp");
+            dispatcher.forward(request, response);
 
-        } catch ( SQLException e ) {
-            e.printStackTrace( );
-            response.sendError( HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Database error: " + e.getMessage( ) );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Database error: " + e.getMessage());
         }
     }
 
@@ -52,6 +52,5 @@ public class UserServlet extends HttpServlet {
             response.sendRedirect("register.jsp?error=1");
         }
     }
-
 
 }
