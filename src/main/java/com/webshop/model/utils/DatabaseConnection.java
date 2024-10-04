@@ -10,39 +10,43 @@ import java.sql.Statement;
 
 public class DatabaseConnection {
 
-    //TODO: Check if this is correct link for u
-    //private static String URL = "jdbc:sqlite:main/java/webapp/WEB-INF/database/webshop.db";
-    private static final String URL = System.getenv("DB_PATH");
+    // TODO: Check if this is correct link for u
+    private static String URL = "jdbc:sqlite:C:/Program Files/Apache Software Foundation/Tomcat 10.1/webapps/webshop-1.0/WEB-INF/database/webshop.db"; // Development
+                                                                                                                                                       // Use
+                                                                                                                                                       // Only
+                                                                                                                                                       // (VERY
+                                                                                                                                                       // HARAM)
+    // private static final String URL = System.getenv("DB_PATH");
 
     private Connection conn;
 
-    public Connection connect( ) {
+    public Connection connect() {
         try {
-            if ( this.conn == null || this.conn.isClosed( ) ) {
+            if (this.conn == null || this.conn.isClosed()) {
                 // For some reason, need to download sqlite
-                Class.forName( "org.sqlite.JDBC" );
+                Class.forName("org.sqlite.JDBC");
 
-                this.conn = DriverManager.getConnection( URL );
-                System.out.println( "Successfully connected to the database." );
+                this.conn = DriverManager.getConnection(URL);
+                System.out.println("Successfully connected to the database.");
             }
-        } catch ( SQLException | ClassNotFoundException e ) {
-            System.out.println( "Error connecting to the database: " + e.getMessage( ) );
+        } catch (SQLException | ClassNotFoundException e) {
+            System.out.println("Error connecting to the database: " + e.getMessage());
         }
         return this.conn;
     }
 
-    public void disconnect( ) {
+    public void disconnect() {
         try {
-            if ( this.conn != null && !this.conn.isClosed( ) ) {
-                this.conn.close( );
-                System.out.println( "Connection is closed." );
+            if (this.conn != null && !this.conn.isClosed()) {
+                this.conn.close();
+                System.out.println("Connection is closed.");
             }
-        } catch ( SQLException e ) {
-            System.out.println( "Error closing the connection: " + e.getMessage( ) );
+        } catch (SQLException e) {
+            System.out.println("Error closing the connection: " + e.getMessage());
         }
     }
 
-    public String getUrl( ) {
+    public String getUrl() {
         return URL;
     }
 }

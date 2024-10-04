@@ -24,7 +24,7 @@ public class RegisterServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost( HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         String username = request.getParameter("username");
@@ -33,7 +33,7 @@ public class RegisterServlet extends HttpServlet {
         try {
             userService.addUser(username, password);
             response.sendRedirect("home.jsp");
-        } catch ( SQLException e) {
+        } catch (SQLException e) {
             response.sendRedirect("register.jsp?error=1");
         }
     }
