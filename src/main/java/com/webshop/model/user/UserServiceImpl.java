@@ -45,7 +45,10 @@ public class UserServiceImpl implements UserService{
         return null;
     }
 
-
+    @Override
+    public void deleteUser( String username ) throws SQLException {
+        userDAO.deleteUser(username);
+    }
 
 
 }

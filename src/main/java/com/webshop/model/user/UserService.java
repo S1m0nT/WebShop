@@ -13,6 +13,5 @@ public interface UserService {
 
     User authenticateUser(String username, String password);
 
-    // Maybe delete user aswell?
-
+    void deleteUser(String username) throws SQLException;
 }

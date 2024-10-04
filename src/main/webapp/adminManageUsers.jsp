@@ -56,7 +56,7 @@
                     <td class="px-4 py-2"><%= user.getUserRole() %></td>
                     <td class="px-4 py-2">
                         <form action="deleteUser" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                            <input type="hidden" name="userId" value="<%= user.getUsername() %>">
+                            <input type="hidden" name="username" value="<%= user.getUsername() %>">
                             <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
                                 Delete
                             </button>

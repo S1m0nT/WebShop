@@ -88,6 +88,18 @@ public class UserDAO {
         return users;
     }
 
+    public void deleteUser(String username){
+        String query = "DELETE FROM User WHERE username = ?";
+        try (Connection conn = dbConnection.connect( );
+             PreparedStatement stmt = conn.prepareStatement(query)){
+            stmt.setString( 1,username );
+            stmt.executeUpdate();
+
+        } catch ( SQLException e ) {
+            throw new RuntimeException( e );
+        }
+    }
+
 
     // Other methods (e.g., updateUser, deleteUser) can be added here
 }
