@@ -15,12 +15,18 @@
         <h1 class="text-4xl font-bold text-center text-blue-600 mb-8">Available Items</h1>
 
         <div class="flex justify-center mb-8">
-            <form action="items" method="get">
+            <form action="items" method="get" class="mr-4">
                 <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                     Show All Products
                 </button>
             </form>
+
+            <a href="${pageContext.request.contextPath}/admin/manageUsers"
+               class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Manage Users
+            </a>
         </div>
+
 
         <div class="flex justify-center">
             <table class="table-auto w-full max-w-4xl bg-white shadow-md rounded-lg">
