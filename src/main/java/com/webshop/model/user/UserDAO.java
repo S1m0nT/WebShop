@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -63,6 +65,27 @@ public class UserDAO {
             throw new RuntimeException( e );
         }
         return null;
+    }
+
+    public List<User> findAllUsers(){
+        List<User> users = new ArrayList<>(  );
+        String query = "SELECT * FROM User";
+
+        try (Connection conn = dbConnection.connect( );
+             PreparedStatement ps = conn.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getInt("id"));
+                user.setUsername(rs.getString("username"));
+                user.setUserRole(UserRole.valueOf(rs.getString("role")));
+                users.add(user);
+            }
+        } catch ( SQLException e ) {
+            throw new RuntimeException( e );
+        }
+        return users;
     }
 
 

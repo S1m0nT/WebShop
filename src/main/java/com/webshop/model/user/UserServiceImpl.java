@@ -20,7 +20,7 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public List< User > getAllUsers( ) throws SQLException {
-        return List.of( ); //Placeholders for now
+        return userDAO.findAllUsers();
     }
 
     @Override
@@ -29,16 +29,20 @@ public class UserServiceImpl implements UserService{
         userDAO.createUser(username, password, defaultRole);
     }
 
-    public boolean authenticateUser(String username, String password) {
+    public User authenticateUser(String username, String password) {
         User user = userDAO.getUserByUsername(username);
 
         if (user != null) {
-            return CryptoUtils.verifyPassword(password, user.getPasswordHash());
+            boolean isPasswordValid =  CryptoUtils.verifyPassword(password, user.getPasswordHash());
+            if(isPasswordValid){
+                return user;
+            } else{
+                System.out.println("Invalid password" );
+            }
         } else {
             System.out.println("User not found for username: " + username);
         }
-
-        return false;
+        return null;
     }
 
 

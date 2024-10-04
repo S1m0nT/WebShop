@@ -11,7 +11,7 @@ public interface UserService {
 
     void addUser(String username, String password) throws SQLException;
 
-    boolean authenticateUser(String username, String password);
+    User authenticateUser(String username, String password);
 
     // Maybe delete user aswell?
 
