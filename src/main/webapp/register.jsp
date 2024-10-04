@@ -20,7 +20,6 @@
                    required>
         </div>
 
-        <!-- Password input -->
         <div>
             <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
             <input type="password" id="password" name="password"
@@ -28,7 +27,6 @@
                    required>
         </div>
 
-        <!-- Submit button -->
         <div>
             <button type="submit"
                     class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors">

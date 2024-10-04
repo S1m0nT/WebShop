@@ -21,6 +21,7 @@
                 <th class="px-4 py-2">User ID</th>
                 <th class="px-4 py-2">Username</th>
                 <th class="px-4 py-2">Role</th>
+                <th class="px-4 py-2">Actions</th>
             </tr>
             </thead>
             <tbody>
@@ -33,6 +34,14 @@
                 <td class="px-4 py-2"><%= user.getId() %></td>
                 <td class="px-4 py-2"><%= user.getUsername() %></td>
                 <td class="px-4 py-2"><%= user.getUserRole() %></td>
+                <td class="px-4 py-2">
+                    <form action="deleteUser" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                        <input type="hidden" name="userId" value="<%= user.getUsername() %>">
+                        <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                            Delete
+                        </button>
+                    </form>
+                </td>
             </tr>
             <%
                 }
