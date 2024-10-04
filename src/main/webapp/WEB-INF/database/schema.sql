@@ -31,3 +31,12 @@ CREATE TABLE IF NOT EXISTS OrderItem (
 
 INSERT OR IGNORE INTO User (username, password_hash, role)
 VALUES ('alice', '$2a$10$zqr96XhE9UuR/yO.PrpUV.W6qCxc7ERuOzQ/jAESGdA6Jb3ZTOm0G', 'ADMIN');
+INSERT OR IGNORE INTO User (username, password_hash, role)
+VALUES ('bob', '$2a$10$zqr96XhE9UuR/yO.PrpUV.W6qCxc7ERuOzQ/jAESGdA6Jb3ZTOm0G', 'STOREMAN');
+INSERT OR IGNORE INTO User (username, password_hash, role)
+VALUES ('charles', '$2a$10$zqr96XhE9UuR/yO.PrpUV.W6qCxc7ERuOzQ/jAESGdA6Jb3ZTOm0G', 'CUSTOMER');
+INSERT OR IGNORE INTO User (username, password_hash, role)
+VALUES ('david', '$2a$10$zqr96XhE9UuR/yO.PrpUV.W6qCxc7ERuOzQ/jAESGdA6Jb3ZTOm0G', 'ADMIN');
+INSERT OR IGNORE INTO User (username, password_hash, role)
+VALUES ('elijah', '$2a$10$zqr96XhE9UuR/yO.PrpUV.W6qCxc7ERuOzQ/jAESGdA6Jb3ZTOm0G', 'CUSTOMER');
+
