@@ -8,4 +8,8 @@ public interface ItemService {
     List<Item> getAllItems() throws SQLException;
 
     void addItem(Item item) throws SQLException;
+
+    Item getItem(int itemId) throws SQLException;
+
+    Item updateItem(Item item) throws SQLException;
 }

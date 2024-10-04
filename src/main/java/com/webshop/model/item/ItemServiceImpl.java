@@ -23,4 +23,14 @@ public class ItemServiceImpl implements ItemService {
 
     }
 
+    @Override
+    public Item getItem( int itemId ) throws SQLException {
+        return itemDAO.getItemById( itemId);
+    }
+
+    @Override
+    public Item updateItem( Item item ) throws SQLException {
+        return itemDAO.updateItem( item );
+    }
+
 }

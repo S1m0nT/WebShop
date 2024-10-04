@@ -83,7 +83,7 @@ public class ItemDAO {
     }
 
     // 4. Update an existing item
-    public void updateItem(Item item) {
+    public Item updateItem( Item item) {
         String sql = "UPDATE Item SET name = ?, description = ?, price = ?, stock = ? WHERE id = ?";
 
         try (Connection conn = dbConnection.connect( );
@@ -97,6 +97,7 @@ public class ItemDAO {
         } catch (SQLException e) {
             System.out.println(e.getMessage());
         }
+        return item;
     }
 
     // 5. Delete an item by ID

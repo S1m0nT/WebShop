@@ -2,6 +2,7 @@
 <%@ page import="com.webshop.model.item.Item" %>
 <%@ page import="com.webshop.model.cart.Cart" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.webshop.model.user.UserRole" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -60,6 +61,7 @@
                     <tbody>
                         <%
                             List<Item> items = (List<Item>) request.getAttribute("items");
+                            UserRole userRole = ( UserRole ) session.getAttribute("userRole");
                             if (items != null) {
                                 for (Item item : items) {
                         %>
@@ -80,6 +82,16 @@
                                         Add To Cart
                                     </button>
                                 </form>
+
+                                <% if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) { %>
+                                <form action="staff/editItem" method="get">
+                                    <input type="hidden" name="itemId" value="<%= item.getId() %>">
+                                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-3 rounded">
+                                        Edit
+                                    </button>
+                                </form>
+
+                                <% } %>
                             </td>
                         </tr>
                         <%
