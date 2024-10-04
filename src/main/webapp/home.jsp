@@ -14,10 +14,16 @@
 <body class="bg-gray-100">
 
     <nav class="flex justify-between items-center p-4 bg-white shadow-md">
-    
-        <a href="items?" class="text-blue-600 font-bold">
-            Home
-        </a>
+
+        <div class="flex space-x-4">
+            <a href="items?" class="text-blue-600 font-bold">
+                Home
+            </a>
+
+            <a href="admin/manageUsers?" class="text-blue-600 font-bold">
+                Manage Users
+            </a>
+        </div>
 
         <a href="cart.jsp" class="relative">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -27,72 +33,73 @@
     </nav>
 
 
+
     <div class="container mx-auto py-12">
-        <h1 class="text-4xl font-bold text-center text-blue-600 mb-8">Available Items</h1>
+            <h1 class="text-4xl font-bold text-center text-blue-600 mb-8">Available Items</h1>
 
-        <div class="flex justify-center mb-8">
-            <form action="items" method="get" class="mr-4">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                    Show All Products
-                </button>
-            </form>
+            <div class="flex justify-center mb-8">
+                <form action="items" method="get" class="mr-4">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        Show All Products
+                    </button>
+                </form>
 
-            <a href="${pageContext.request.contextPath}/admin/manageUsers"
-               class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                Manage Users
-            </a>
-        </div>
+                <a href="${pageContext.request.contextPath}/admin/manageUsers"
+                   class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                    Manage Users
+                </a>
+            </div>
 
 
-        <div class="flex justify-center">
-            <table class="table-auto w-full max-w-4xl bg-white shadow-md rounded-lg">
-                <thead>
-                    <tr class="bg-blue-600 text-white">
-                        <th class="px-4 py-2">Item Name</th>
-                        <th class="px-4 py-2">Description</th>
-                        <th class="px-4 py-2">Price</th>
-                        <th class="px-4 py-2">Stock</th>
-                        <th class="px-4 py-2"></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <%
-                        List<Item> items = (List<Item>) request.getAttribute("items");
-                        if (items != null) {
-                            for (Item item : items) {
-                    %>
-                    <tr class="text-center border-b">
-                        <td class="px-4 py-2"><%= item.getName() %></td>
-                        <td class="px-4 py-2"><%= item.getDescription() %></td>
-                        <td class="px-4 py-2">$<%= item.getPrice() %></td>
-                        <td class="px-4 py-2"><%= item.getStock() %></td>
-                        <td class="px-4 py-2">
-                            <form action="cart" method="post">
-                                <input type="hidden" name="id" value="<%= item.getId() %>">
-                                <input type="hidden" name="name" value="<%= item.getName() %>">
-                                <input type="hidden" name="description" value="<%= item.getDescription() %>">
-                                <input type="hidden" name="price" value="<%= item.getPrice() %>">
-                                <input type="hidden" name="stock" value="<%= item.getStock() %>">
-                                <input type="hidden" name="action" value="add">
-                                <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded">
-                                    Add To Cart
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    <%
+            <div class="flex justify-center">
+                <table class="table-auto w-full max-w-4xl bg-white shadow-md rounded-lg">
+                    <thead>
+                        <tr class="bg-blue-600 text-white">
+                            <th class="px-4 py-2">Item Name</th>
+                            <th class="px-4 py-2">Description</th>
+                            <th class="px-4 py-2">Price</th>
+                            <th class="px-4 py-2">Stock</th>
+                            <th class="px-4 py-2"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <%
+                            List<Item> items = (List<Item>) request.getAttribute("items");
+                            if (items != null) {
+                                for (Item item : items) {
+                        %>
+                        <tr class="text-center border-b">
+                            <td class="px-4 py-2"><%= item.getName() %></td>
+                            <td class="px-4 py-2"><%= item.getDescription() %></td>
+                            <td class="px-4 py-2">$<%= item.getPrice() %></td>
+                            <td class="px-4 py-2"><%= item.getStock() %></td>
+                            <td class="px-4 py-2">
+                                <form action="cart" method="post">
+                                    <input type="hidden" name="id" value="<%= item.getId() %>">
+                                    <input type="hidden" name="name" value="<%= item.getName() %>">
+                                    <input type="hidden" name="description" value="<%= item.getDescription() %>">
+                                    <input type="hidden" name="price" value="<%= item.getPrice() %>">
+                                    <input type="hidden" name="stock" value="<%= item.getStock() %>">
+                                    <input type="hidden" name="action" value="add">
+                                    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded">
+                                        Add To Cart
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        <%
+                                }
+                            } else {
+                        %>
+                        <tr>
+                            <td colspan="4" class="px-4 py-2 text-center text-red-500">No items available.</td>
+                        </tr>
+                        <%
                             }
-                        } else {
-                    %>
-                    <tr>
-                        <td colspan="4" class="px-4 py-2 text-center text-red-500">No items available.</td>
-                    </tr>
-                    <%
-                        }
-                    %>
-                </tbody>
-            </table>
+                        %>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
-</body>
+    </body>
 </html>

@@ -14,10 +14,16 @@
 <body class="bg-gray-100">
 
     <nav class="flex justify-between items-center p-4 bg-white shadow-md">
-    
-        <a href="items?" class="text-blue-600 font-bold">
-            Home
-        </a>
+
+        <div class="flex space-x-4">
+            <a href="items?" class="text-blue-600 font-bold">
+                Home
+            </a>
+
+            <a href="admin/manageUsers?" class="text-blue-600 font-bold">
+                Manage Users
+            </a>
+        </div>
 
         <a href="cart.jsp" class="relative">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
