@@ -57,9 +57,14 @@ public class CartServlet extends HttpServlet {
         Item newItem = new Item(id, name, description, price, stock);
 
         if ("add".equals(action)) {
-            cart.addItemToCart(newItem);
-            request.setAttribute("message", "Item added to cart!");
-            response.sendRedirect("items?");
+            if (cart.addItemToCart(newItem)) {
+                request.setAttribute("message", "Item added to cart!");
+                response.sendRedirect("items?");
+            } else {
+                request.setAttribute("message", "Item cannot be added to cart!");
+                response.sendRedirect("noItemLeft.jsp");
+            }
+
         } else if ("remove".equals(action)) {
             cart.removeItemFromCart(newItem);
             request.setAttribute("message", "Item removed from cart!");

@@ -25,8 +25,12 @@ public class Cart {
     }
 
     public boolean addItemToCart(Item newItem) {
+        if (newItem.getStock() == 0)
+            return false;
         for (Item item : items) {
             if (item.getId() == newItem.getId()) {
+                if (item.getStock() + 1 > newItem.getStock())
+                    return false;
                 item.setStock(item.getStock() + 1);
                 return true;
             }
