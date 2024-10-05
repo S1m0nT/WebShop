@@ -55,17 +55,21 @@
                     <td class="px-4 py-2"><%= user.getUsername() %></td>
                     <td class="px-4 py-2"><%= user.getUserRole() %></td>
                     <td class="px-4 py-2">
-                        <form action="deleteUser" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
-                            <input type="hidden" name="username" value="<%= user.getUsername() %>">
-                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
-                                Delete
-                            </button>
-                        </form>
-                        <a href="${pageContext.request.contextPath}/adminEditUserRole.jsp?username=<%= user.getUsername() %>"
-                           class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                            Edit Role
-                        </a>
+                        <div class="flex space-x-2 justify-center">
+                            <a href="${pageContext.request.contextPath}/adminEditUserRole.jsp?username=<%= user.getUsername() %>"
+                               class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                                Edit Role
+                            </a>
+
+                            <form action="deleteUser" method="post" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                <input type="hidden" name="username" value="<%= user.getUsername() %>">
+                                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
                     </td>
+
                 </tr>
                 <%
                     }
