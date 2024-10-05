@@ -18,6 +18,13 @@ public class Item implements Comparable<Item> {
     private double price;
     private int stock;
 
+    public Item( String name, String description, double price, int stock ) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.stock = stock;
+    }
+
     /**
      * Compares this item with another item based on their prices.
      * The comparison is done in descending order, meaning that higher priced items

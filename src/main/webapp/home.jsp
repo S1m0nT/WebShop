@@ -44,6 +44,16 @@
                         Show All Products
                     </button>
                 </form>
+                <%
+                    UserRole userRole = (UserRole) session.getAttribute("userRole");
+                    if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
+                %>
+                <a href="staff/addItem" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded ml-4">
+                    Add New Item
+                </a>
+                <%
+                    }
+                %>
             </div>
 
 
@@ -61,7 +71,6 @@
                     <tbody>
                         <%
                             List<Item> items = (List<Item>) request.getAttribute("items");
-                            UserRole userRole = ( UserRole ) session.getAttribute("userRole");
                             if (items != null) {
                                 for (Item item : items) {
                         %>
