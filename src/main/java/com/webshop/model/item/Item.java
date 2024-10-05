@@ -15,12 +15,14 @@ public class Item implements Comparable<Item> {
     private int id;
     private String name;
     private String description;
+    private String category;
     private double price;
     private int stock;
 
-    public Item( String name, String description, double price, int stock ) {
+    public Item( String name, String description, String category, double price, int stock ) {
         this.name = name;
         this.description = description;
+        this.category = category;
         this.price = price;
         this.stock = stock;
     }

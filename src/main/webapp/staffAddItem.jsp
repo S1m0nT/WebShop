@@ -24,6 +24,11 @@
         </div>
 
         <div class="mb-4">
+            <label for="category" class="block text-gray-700 font-bold mb-2">Category:</label>
+            <textarea id="category" name="category" class="w-full px-4 py-2 border rounded-lg" required></textarea>
+        </div>
+
+        <div class="mb-4">
             <label for="price" class="block text-gray-700 font-bold mb-2">Price:</label>
             <input type="number" step="0.01" id="price" name="price" class="w-full px-4 py-2 border rounded-lg" required>
         </div>

@@ -55,6 +55,7 @@
                     <tr class="bg-blue-600 text-white">
                         <th class="px-4 py-2">Item Name</th>
                         <th class="px-4 py-2">Description</th>
+                        <th class="px-4 py-2">Category</th>
                         <th class="px-4 py-2">Price</th>
                         <th class="px-4 py-2">Quantity</th>
                         <th class="px-4 py-2"></th>
@@ -71,6 +72,7 @@
                     <tr class="text-center border-b">
                         <td class="px-4 py-2"><%= item.getName() %></td>
                         <td class="px-4 py-2"><%= item.getDescription() %></td>
+                        <td class="px-4 py-2"><%= item.getCategory() %></td>
                         <td class="px-4 py-2">$<%= item.getPrice() %></td>
                         <td class="px-4 py-2"><%= item.getStock() %></td>
                         <td class="px-4 py-2">
@@ -78,6 +80,7 @@
                                 <input type="hidden" name="id" value="<%= item.getId() %>">
                                 <input type="hidden" name="name" value="<%= item.getName() %>">
                                 <input type="hidden" name="description" value="<%= item.getDescription() %>">
+                                <input type="hidden" name="category" value="<%= item.getCategory() %>">
                                 <input type="hidden" name="price" value="<%= item.getPrice() %>">
                                 <input type="hidden" name="stock" value="<%= item.getStock() %>">
                                 <input type="hidden" name="action" value="remove">
