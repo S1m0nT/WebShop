@@ -25,13 +25,13 @@ public class DatabaseConnection {
         try {
             if (this.conn == null || this.conn.isClosed()) {
                 // For some reason, need to download sqlite
-                Class.forName("org.sqlite.JDBC");
-                this.conn = DriverManager.getConnection(URL);
-                if (!isDatabaseInit) {
-                    initDatabase();
-                    isDatabaseInit = true;
-                }
-                System.out.println("Successfully connected to the database.");
+                Class.forName( "org.sqlite.JDBC" );
+                this.conn = DriverManager.getConnection( URL );
+//                if(!isDatabaseInit) {
+//                    initDatabase();
+//                    isDatabaseInit = true;
+//                }
+                System.out.println( "Successfully connected to the database." );
             }
         } catch (SQLException | ClassNotFoundException e) {
             System.out.println("Error connecting to the database: " + e.getMessage());
