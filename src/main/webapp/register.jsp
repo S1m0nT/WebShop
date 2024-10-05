@@ -50,9 +50,13 @@
     } else if ("1".equals(successParam)) {
     %>
     <p class="mt-4 text-green-500 text-center">Account created successfully!</p>
+    <a href="items?" class="text-blue-600 font-bold">
+        View all items
+    </a>
     <%
         }
     %>
+    
 </div>
 
 </body>
