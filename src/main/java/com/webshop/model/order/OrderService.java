@@ -7,9 +7,7 @@ public interface OrderService {
 
     List<Order> getAllOrders() throws SQLException;
 
-    void addOrder(Order order) throws SQLException;
+    boolean addOrder(Order order) throws SQLException;
 
     Order getOrder(int orderId) throws SQLException;
-
-    Order updateOrder(Order order) throws SQLException;
 }

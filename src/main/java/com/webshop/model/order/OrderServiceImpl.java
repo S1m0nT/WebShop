@@ -16,25 +16,18 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> getAllOrders() throws SQLException {
-        // return orderDAO.getAllOrders();
-        return null;
+        return orderDAO.getAllOrders();
     }
 
+    //TODO: Transaktion
     @Override
-    public void addOrder(Order order) throws SQLException {
-        orderDAO.insertOrder(order);
-
+    public boolean addOrder(Order order) throws SQLException {
+        return orderDAO.insertOrder(order);
     }
 
     @Override
     public Order getOrder(int orderId) throws SQLException {
         // return OrderDAO.getOrderById(orderId);
-        return null;
-    }
-
-    @Override
-    public Order updateOrder(Order order) throws SQLException {
-        // return orderDAO.updateOrder(order);
         return null;
     }
 

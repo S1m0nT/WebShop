@@ -1,6 +1,9 @@
 package com.webshop.model.order;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDAO;
+import com.webshop.model.user.User;
+import com.webshop.model.user.UserRole;
 import com.webshop.model.utils.DatabaseConnection;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -9,6 +12,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.sql.*;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,41 +46,74 @@ public class OrderDAO {
         }
     }
 
-    // 2. Create a new order in the database
-    public void insertOrder(Order order) {
+    public boolean insertOrder(Order order) {
         String insertOrderSQL = "INSERT INTO PurchaseOrder(user_id, total_price) VALUES(?, ?)";
         String insertOrderItemSQL = "INSERT INTO OrderItem(order_id, item_id, quantity) VALUES(?, ?, ?)";
 
         try (Connection conn = dbConnection.connect();
-                PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
 
-            // Insert into PurchaseOrder table
-            orderStmt.setInt(1, order.getCustomer().getId()); // Set the user_id
-            orderStmt.setDouble(2, order.getTotalPrice()); // Set the total_price
+            conn.setAutoCommit(false);
+
+            orderStmt.setInt(1, order.getCustomer().getId());
+            orderStmt.setDouble(2, order.getTotalPrice());
             orderStmt.executeUpdate();
 
-            // Get the generated order_id
             ResultSet generatedKeys = orderStmt.getGeneratedKeys();
             if (generatedKeys.next()) {
-                int orderId = generatedKeys.getInt(1); // This is the generated order_id
+                int orderId = generatedKeys.getInt(1);
 
-                // Insert each item into OrderItem table
                 try (PreparedStatement orderItemStmt = conn.prepareStatement(insertOrderItemSQL)) {
+
                     for (Item item : order.getItems()) {
-                        orderItemStmt.setInt(1, orderId); // Set the order_id
-                        orderItemStmt.setInt(2, item.getId()); // Set the item_id
-                        orderItemStmt.setString(3, item.getName());
-                        orderItemStmt.setInt(4, item.getStock());// Set the quantity
-                        orderItemStmt.executeUpdate();
+                        orderItemStmt.setInt(1, orderId);
+                        orderItemStmt.setInt(2, item.getId());
+                        orderItemStmt.setInt(3, item.getStock());
+
+                        if (orderItemStmt.executeUpdate() == 0) {
+                            throw new SQLException("Failed to insert OrderItem");
+                        }
+                        updateStock(item, conn);
                     }
+
+                    conn.commit();
+                    System.out.println("Transaction complete");
+                    return true;
                 } catch (SQLException e) {
-                    System.out.println("Error inserting into OrderItem table: " + e.getMessage());
+                    System.out.println("Error inserting into OrderItem table or updating stock: " + e.getMessage());
+                    conn.rollback();
+                    System.out.println("Transaction rolled back successfully");
+                    return false;
                 }
+            } else {
+                throw new SQLException("Failed to retrieve the order_id from PurchaseOrder.");
             }
 
         } catch (SQLException e) {
             System.out.println("Error inserting into PurchaseOrder table: " + e.getMessage());
+            return false;
         }
     }
+
+    private void updateStock(Item item, Connection conn) throws SQLException {
+        String updateStockSQL = "UPDATE Item SET stock = stock - ? WHERE id = ?";
+
+        try (PreparedStatement updateStmt = conn.prepareStatement(updateStockSQL)) {
+            updateStmt.setInt(1, item.getStock());
+            updateStmt.setInt(2, item.getId());
+
+            int rowsAffected = updateStmt.executeUpdate();
+            if (rowsAffected > 0) {
+                System.out.println("Stock updated successfully.");
+            } else {
+                System.out.println("Failed to update stock.");
+            }
+        }
+    }
+
+    public List<Order> getAllOrders() throws SQLException{
+        return null;
+    }
+
 
 }
