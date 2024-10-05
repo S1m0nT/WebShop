@@ -46,6 +46,7 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.setAttribute("username", user.getUsername());
             session.setAttribute("userRole", user.getUserRole());
+            session.setAttribute("userId", user.getId());
             response.sendRedirect("home.jsp"); // Redirect to homepage
         } else {
             response.sendRedirect("login.jsp?error=1"); // Redirect to login page with error

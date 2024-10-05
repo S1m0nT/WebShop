@@ -46,16 +46,16 @@ public class OrderDAO {
         }
     }
 
-    public boolean insertOrder(Order order) {
+    public boolean insertOrder(Order order) throws SQLException {
         String insertOrderSQL = "INSERT INTO PurchaseOrder(user_id, total_price) VALUES(?, ?)";
         String insertOrderItemSQL = "INSERT INTO OrderItem(order_id, item_id, quantity) VALUES(?, ?, ?)";
 
         try (Connection conn = dbConnection.connect();
-             PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
 
             conn.setAutoCommit(false);
 
-            orderStmt.setInt(1, order.getCustomer().getId());
+            orderStmt.setInt(1, order.getUserId());
             orderStmt.setDouble(2, order.getTotalPrice());
             orderStmt.executeUpdate();
 
@@ -111,9 +111,8 @@ public class OrderDAO {
         }
     }
 
-    public List<Order> getAllOrders() throws SQLException{
+    public List<Order> getAllOrders() throws SQLException {
         return null;
     }
-
 
 }

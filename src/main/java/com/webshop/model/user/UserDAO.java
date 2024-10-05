@@ -111,6 +111,38 @@ public class UserDAO {
     }
 
     /**
+     * Retrieves a user by their ID.
+     *
+     * @param userId the ID of the user to retrieve
+     * @return the {@code User} object if found, {@code null} otherwise
+     */
+    public User getUserById(int userId) {
+        String sql = "SELECT * FROM User WHERE id = ?";
+        System.out.println("Fetching user with ID: " + userId);
+
+        try (Connection conn = dbConnection.connect()) {
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, userId);
+                ResultSet rs = pstmt.executeQuery();
+
+                if (rs.next()) {
+                    return new User(
+                            rs.getInt("id"),
+                            rs.getString("username"),
+                            rs.getString("password_hash"),
+                            UserRole.valueOf(rs.getString("role")));
+                } else {
+                    System.out.println("No user found with ID: " + userId);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("SQL Exception: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+        return null;
+    }
+
+    /**
      * Retrieves all users from the database.
      *
      * @return a list of {@code User} objects

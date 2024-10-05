@@ -2,6 +2,7 @@ package com.webshop.model.item;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * The {@code Item} class represents an item in the webshop.
@@ -9,6 +10,7 @@ import lombok.Data;
  */
 @Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class Item implements Comparable<Item> {
     private int id;
     private String name;
