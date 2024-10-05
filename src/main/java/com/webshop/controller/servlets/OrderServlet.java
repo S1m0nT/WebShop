@@ -27,8 +27,6 @@ import java.util.List;
 @WebServlet("/order")
 public class OrderServlet extends HttpServlet {
 
-    private OrderDAO orderDAO = new OrderDAO();
-    private UserDAO userDAO = new UserDAO();
     private OrderService orderService;
 
     /**
@@ -88,7 +86,7 @@ public class OrderServlet extends HttpServlet {
             Order order = new Order(userId, totalPrice, items);
 
             orderService.addOrder(order);
-            response.sendRedirect("home.jsp");
+            response.sendRedirect("orderplaced.jsp");
         } catch (SQLException e) {
             throw new ServletException("Database error: " + e.getMessage());
         }

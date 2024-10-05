@@ -94,21 +94,20 @@
                         <tr class="text-center bg-gray-200">
                             <td colspan="5" class="px-4 py-2">
                                 <form action="order" method="post">
-    <input type="hidden" name="userId" value="<%= userId %>"> 
-    <input type="hidden" name="totalPrice" value="<%= totalPrice %>"> 
+                                    <input type="hidden" name="userId" value="<%= userId %>"> 
+                                    <input type="hidden" name="totalPrice" value="<%= totalPrice %>"> 
 
-    <% if (items != null) { %>
-        <% for (int i = 0; i < items.size(); i++) { 
-               Item item = items.get(i);
-        %>
-            <input type="hidden" name="items[<%= i %>].itemId" value="<%= item.getId() %>"> 
-            <input type="hidden" name="items[<%= i %>].quantity" value="<%= item.getStock() %>"> 
-        <% } } %>
-
-    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
-        Order
-    </button>
-</form>
+                                    <% if (items != null) { %>
+                                        <% for (int i = 0; i < items.size(); i++) { 
+                                            Item item = items.get(i);
+                                        %>
+                                        <input type="hidden" name="items[<%= i %>].itemId" value="<%= item.getId() %>"> 
+                                        <input type="hidden" name="items[<%= i %>].quantity" value="<%= item.getStock() %>"> 
+                                    <% } } %>
+                                    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                                        Order
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     </tfoot>

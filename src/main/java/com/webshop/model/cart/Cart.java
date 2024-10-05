@@ -65,6 +65,17 @@ public class Cart {
     }
 
     /**
+     * Removes all items from the cart.
+     *
+     * @return {@code true} if the items were removed successfully, {@code false}
+     *         otherwise
+     */
+    public boolean removeAllItemsFromCart() {
+        items = new ArrayList<Item>();
+        return true;
+    }
+
+    /**
      * Removes an item from the cart.
      *
      * @param newItem the item to be removed from the cart

@@ -75,6 +75,13 @@ public class CartServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
+        if ("removeAll".equals(action)) {
+            cart.removeAllItemsFromCart();
+            request.setAttribute("message", "All items removed from cart!");
+            response.sendRedirect("cart?");
+            return;
+        }
+
         int id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
         String description = request.getParameter("description");
