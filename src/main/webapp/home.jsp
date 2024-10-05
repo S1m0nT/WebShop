@@ -20,11 +20,18 @@
             <a href="items?" class="text-blue-600 font-bold">
                 Home
             </a>
-
+            <%
+                UserRole userRole = (UserRole) session.getAttribute("userRole");
+                if (userRole == UserRole.ADMIN) {
+            %>
             <a href="admin/manageUsers?" class="text-blue-600 font-bold">
                 Manage Users
             </a>
+            <%
+                }
+            %>
         </div>
+
 
         <a href="cart.jsp" class="relative">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -45,7 +52,6 @@
                     </button>
                 </form>
                 <%
-                    UserRole userRole = (UserRole) session.getAttribute("userRole");
                     if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
                 %>
                 <a href="staff/addItem" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded ml-4">
@@ -93,13 +99,20 @@
                                     </button>
                                 </form>
 
+                                <%
+                                    if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
+                                %>
                                 <form action="staff/editItem" method="get">
                                     <input type="hidden" name="itemId" value="<%= item.getId() %>">
                                     <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-3 rounded w-32">
                                         Edit
                                     </button>
                                 </form>
+                                <%
+                                    }
+                                %>
                             </div>
+
                         </td>
                     </tr>
                     <%
