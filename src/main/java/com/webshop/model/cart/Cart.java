@@ -32,7 +32,9 @@ public class Cart {
             }
         }
         newItem.setStock(1);
-        return items.add(newItem);
+        items.add(newItem);
+        items.sort(null);
+        return true;
     }
 
     public boolean removeItemFromCart(Item newItem) {

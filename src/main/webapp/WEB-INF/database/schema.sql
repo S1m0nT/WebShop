@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS User (
 CREATE TABLE IF NOT EXISTS OrderItem (
     order_id INTEGER,
     item_id INTEGER,
+    item_name TEXT,
     quantity INTEGER NOT NULL CHECK(quantity > 0),
     FOREIGN KEY (order_id) REFERENCES PurchaseOrder(order_id) ON DELETE CASCADE,
     FOREIGN KEY (item_id) REFERENCES Item(id) ON DELETE CASCADE,
