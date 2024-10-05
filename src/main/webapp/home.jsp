@@ -60,26 +60,27 @@
             <div class="flex justify-center">
                 <table class="table-auto w-full max-w-4xl bg-white shadow-md rounded-lg">
                     <thead>
-                        <tr class="bg-blue-600 text-white">
-                            <th class="px-4 py-2">Item Name</th>
-                            <th class="px-4 py-2">Description</th>
-                            <th class="px-4 py-2">Price</th>
-                            <th class="px-4 py-2">Stock</th>
-                            <th class="px-4 py-2"></th>
-                        </tr>
+                    <tr class="bg-blue-600 text-white">
+                        <th class="px-4 py-2">Item Name</th>
+                        <th class="px-4 py-2">Description</th>
+                        <th class="px-4 py-2">Price</th>
+                        <th class="px-4 py-2">Stock</th>
+                        <th class="px-4 py-2"></th>
+                    </tr>
                     </thead>
                     <tbody>
-                        <%
-                            List<Item> items = (List<Item>) request.getAttribute("items");
-                            if (items != null) {
-                                for (Item item : items) {
-                        %>
-                        <tr class="text-center border-b">
-                            <td class="px-4 py-2"><%= item.getName() %></td>
-                            <td class="px-4 py-2"><%= item.getDescription() %></td>
-                            <td class="px-4 py-2">$<%= item.getPrice() %></td>
-                            <td class="px-4 py-2"><%= item.getStock() %></td>
-                            <td class="px-4 py-2">
+                    <%
+                        List<Item> items = (List<Item>) request.getAttribute("items");
+                        if (items != null) {
+                            for (Item item : items) {
+                    %>
+                    <tr class="text-center border-b">
+                        <td class="px-4 py-2"><%= item.getName() %></td>
+                        <td class="px-4 py-2"><%= item.getDescription() %></td>
+                        <td class="px-4 py-2">$<%= item.getPrice() %></td>
+                        <td class="px-4 py-2"><%= item.getStock() %></td>
+                        <td class="px-4 py-2">
+                            <div class="flex space-x-4">
                                 <form action="cart" method="post">
                                     <input type="hidden" name="id" value="<%= item.getId() %>">
                                     <input type="hidden" name="name" value="<%= item.getName() %>">
@@ -87,34 +88,33 @@
                                     <input type="hidden" name="price" value="<%= item.getPrice() %>">
                                     <input type="hidden" name="stock" value="<%= item.getStock() %>">
                                     <input type="hidden" name="action" value="add">
-                                    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded">
+                                    <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded w-32">
                                         Add To Cart
                                     </button>
                                 </form>
 
-                                <% if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) { %>
                                 <form action="staff/editItem" method="get">
                                     <input type="hidden" name="itemId" value="<%= item.getId() %>">
-                                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-3 rounded">
+                                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-1 px-3 rounded w-32">
                                         Edit
                                     </button>
                                 </form>
-
-                                <% } %>
-                            </td>
-                        </tr>
-                        <%
-                                }
-                            } else {
-                        %>
-                        <tr>
-                            <td colspan="4" class="px-4 py-2 text-center text-red-500">No items available.</td>
-                        </tr>
-                        <%
-                            }
-                        %>
+                            </div>
+                        </td>
+                    </tr>
+                    <%
+                        }
+                    } else {
+                    %>
+                    <tr>
+                        <td colspan="4" class="px-4 py-2 text-center text-red-500">No items available.</td>
+                    </tr>
+                    <%
+                        }
+                    %>
                     </tbody>
                 </table>
+
             </div>
         </div>
     </body>
