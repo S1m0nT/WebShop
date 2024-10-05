@@ -2,20 +2,34 @@ package com.webshop.model.cart;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-
 import java.util.ArrayList;
 import java.util.List;
 import com.webshop.model.item.Item;
 
+/**
+ * The {@code Cart} class represents a shopping cart that holds items added by
+ * the user.
+ * It provides methods to manage items in the cart, including adding and
+ * removing items,
+ * and calculating the total price of the items in the cart.
+ */
 @Data
 @AllArgsConstructor
 public class Cart {
     private List<Item> items;
 
+    /**
+     * Constructs a new empty {@code Cart}.
+     */
     public Cart() {
         items = new ArrayList<Item>();
     }
 
+    /**
+     * Calculates the total price of all items in the cart.
+     * 
+     * @return the total price of all items in the cart
+     */
     public double getTotalPrice() {
         double totalPrice = 0;
         for (Item item : items) {
@@ -24,6 +38,15 @@ public class Cart {
         return totalPrice;
     }
 
+    /**
+     * Adds a new item to the cart.
+     * If the item is already in the cart, its stock is increased by 1.
+     * If the stock of the item reaches zero, it cannot be added to the cart.
+     *
+     * @param newItem the item to be added to the cart
+     * @return {@code true} if the item was added successfully, {@code false}
+     *         otherwise
+     */
     public boolean addItemToCart(Item newItem) {
         if (newItem.getStock() == 0)
             return false;
@@ -41,6 +64,13 @@ public class Cart {
         return true;
     }
 
+    /**
+     * Removes an item from the cart.
+     *
+     * @param newItem the item to be removed from the cart
+     * @return {@code true} if the item was removed successfully, {@code false}
+     *         otherwise
+     */
     public boolean removeItemFromCart(Item newItem) {
         return items.remove(newItem);
     }

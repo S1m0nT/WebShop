@@ -11,6 +11,11 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * The {@code UserServlet} class handles HTTP requests related to user
+ * management.
+ * It provides functionality to retrieve a list of users and to add new users.
+ */
 @WebServlet("/users")
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,11 +23,24 @@ public class UserServlet extends HttpServlet {
 
     private UserService userService;
 
+    /**
+     * Initializes the servlet and its dependencies.
+     *
+     * @throws ServletException if an error occurs during servlet initialization
+     */
     @Override
     public void init() throws ServletException {
         this.userService = new UserServiceImpl();
     }
 
+    /**
+     * Handles GET requests to retrieve all users and forward them to a JSP page.
+     *
+     * @param request  the HTTP request
+     * @param response the HTTP response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException      if an input or output error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -38,6 +56,14 @@ public class UserServlet extends HttpServlet {
         }
     }
 
+    /**
+     * Handles POST requests to add a new user.
+     *
+     * @param request  the HTTP request
+     * @param response the HTTP response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException      if an input or output error occurs
+     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

@@ -11,13 +11,24 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The {@code ItemDAO} class provides methods to interact with the Item
+ * database.
+ * It allows for CRUD operations on items, including creating tables, inserting,
+ * updating, deleting, and retrieving item data.
+ */
 @AllArgsConstructor
 @NoArgsConstructor
 public class ItemDAO {
 
     private DatabaseConnection dbConnection = new DatabaseConnection();
 
-    // Execute SQL file to create the table
+    /**
+     * Executes SQL file to create the item table if it does not already exist.
+     *
+     * @param sqlFilePath the path to the SQL file containing the table creation
+     *                    statement
+     */
     public void createTableFromSQLFile(String sqlFilePath) {
         StringBuilder sqlBuilder = new StringBuilder();
 
@@ -41,11 +52,15 @@ public class ItemDAO {
         }
     }
 
-    // 2. Create a new item in the database
+    /**
+     * Inserts a new item into the database.
+     *
+     * @param item the item to be inserted
+     */
     public void insertItem(Item item) {
         String sql = "INSERT INTO Item(name, description, price, stock) VALUES(?, ?, ?, ?)";
 
-        try (Connection conn = dbConnection.connect( );
+        try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
@@ -57,12 +72,16 @@ public class ItemDAO {
         }
     }
 
-    // 3. Retrieve all items from the database
+    /**
+     * Retrieves all items from the database.
+     *
+     * @return a list of items
+     */
     public List<Item> getAllItems() {
         String sql = "SELECT * FROM Item";
         List<Item> itemList = new ArrayList<>();
 
-        try (Connection conn = dbConnection.connect( );
+        try (Connection conn = dbConnection.connect();
                 Statement stmt = conn.createStatement();
                 ResultSet rs = stmt.executeQuery(sql)) {
 
@@ -72,7 +91,7 @@ public class ItemDAO {
                         rs.getInt("id"),
                         rs.getString("name"),
                         rs.getString("description"),
-                        rs.getInt("price"),
+                        rs.getDouble("price"),
                         rs.getInt("stock"));
                 itemList.add(item);
             }
@@ -82,11 +101,16 @@ public class ItemDAO {
         return itemList;
     }
 
-    // 4. Update an existing item
-    public Item updateItem( Item item) {
+    /**
+     * Updates an existing item in the database.
+     *
+     * @param item the item with updated information
+     * @return the updated item
+     */
+    public Item updateItem(Item item) {
         String sql = "UPDATE Item SET name = ?, description = ?, price = ?, stock = ? WHERE id = ?";
 
-        try (Connection conn = dbConnection.connect( );
+        try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
@@ -100,11 +124,15 @@ public class ItemDAO {
         return item;
     }
 
-    // 5. Delete an item by ID
+    /**
+     * Deletes an item from the database by its ID.
+     *
+     * @param id the ID of the item to be deleted
+     */
     public void deleteItem(int id) {
         String sql = "DELETE FROM Item WHERE id = ?";
 
-        try (Connection conn = dbConnection.connect( );
+        try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
@@ -113,12 +141,17 @@ public class ItemDAO {
         }
     }
 
-    // 6. Get a single item by ID
+    /**
+     * Retrieves a single item from the database by its ID.
+     *
+     * @param id the ID of the item to retrieve
+     * @return the item, or {@code null} if not found
+     */
     public Item getItemById(int id) {
         String sql = "SELECT * FROM Item WHERE id = ?";
         Item item = null;
 
-        try (Connection conn = dbConnection.connect( );
+        try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             ResultSet rs = pstmt.executeQuery();
@@ -129,7 +162,7 @@ public class ItemDAO {
                         rs.getInt("id"),
                         rs.getString("name"),
                         rs.getString("description"),
-                        rs.getInt("price"),
+                        rs.getDouble("price"),
                         rs.getInt("stock"));
             }
         } catch (SQLException e) {

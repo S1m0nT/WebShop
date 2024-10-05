@@ -3,6 +3,10 @@ package com.webshop.model.item;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+/**
+ * The {@code Item} class represents an item in the webshop.
+ * It contains attributes such as id, name, description, price, and stock.
+ */
 @Data
 @AllArgsConstructor
 public class Item implements Comparable<Item> {
@@ -12,6 +16,15 @@ public class Item implements Comparable<Item> {
     private double price;
     private int stock;
 
+    /**
+     * Compares this item with another item based on their prices.
+     * The comparison is done in descending order, meaning that higher priced items
+     * are considered "less than" lower priced items.
+     *
+     * @param other the other item to be compared
+     * @return a negative integer, zero, or a positive integer as this item is less
+     *         than, equal to, or greater than the specified item
+     */
     @Override
     public int compareTo(Item other) {
         return Double.compare(other.price, this.price);
