@@ -14,4 +14,6 @@ public interface UserService {
     User authenticateUser(String username, String password);
 
     void deleteUser(String username) throws SQLException;
+
+    void changeUserRole(String username, UserRole userRole) throws SQLException;
 }

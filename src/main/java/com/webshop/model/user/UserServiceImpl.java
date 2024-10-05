@@ -50,5 +50,10 @@ public class UserServiceImpl implements UserService{
         userDAO.deleteUser(username);
     }
 
+    @Override
+    public void changeUserRole( String username, UserRole userRole ) throws SQLException {
+        userDAO.changeUserRole(username, userRole);
+    }
+
 
 }

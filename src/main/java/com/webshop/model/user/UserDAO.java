@@ -123,6 +123,18 @@ public class UserDAO {
         }
     }
 
+    public void changeUserRole(String username, UserRole userRole) throws SQLException{
+        String query = "UPDATE User SET role = ? WHERE username = ?";
+
+        try(Connection conn = dbConnection.connect( );
+            PreparedStatement pstmt = conn.prepareStatement( query)){
+            pstmt.setString( 1,userRole.name() );
+            pstmt.setString( 2,username );
+
+            pstmt.executeUpdate();
+        }
+    }
+
 
     // Other methods (e.g., updateUser, deleteUser) can be added here
 }
