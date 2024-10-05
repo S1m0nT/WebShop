@@ -20,7 +20,7 @@
             <label for="role" class="block text-gray-700 font-bold mb-2">Select New Role:</label>
             <select id="role" name="role" class="w-full px-4 py-2 border rounded-lg">
                 <option value="ADMIN">ADMIN</option>
-                <option value="STOREMAN">STAFF</option>
+                <option value="STOREMAN">STOREMAN</option>
                 <option value="CUSTOMER">CUSTOMER</option>
             </select>
         </div>
