@@ -1,14 +1,9 @@
 package com.webshop.controller.servlets;
 
-import com.mysql.cj.x.protobuf.MysqlxDatatypes.Array;
-import com.webshop.model.cart.Cart;
 import com.webshop.model.item.Item;
 import com.webshop.model.order.Order;
-import com.webshop.model.order.OrderDAO;
 import com.webshop.model.order.OrderService;
 import com.webshop.model.order.OrderServiceImpl;
-import com.webshop.model.user.User;
-import com.webshop.model.user.UserDAO;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -69,15 +64,20 @@ public class OrderServlet extends HttpServlet {
             double totalPrice = Double.parseDouble(request.getParameter("totalPrice"));
             List<Item> items = new ArrayList<>();
 
-            // Retrieve items from the request
-            String[] itemIds = request.getParameterValues("items[*].itemId");
-            String[] quantities = request.getParameterValues("items[*].quantity");
+            int itemCount = 0;
+            while (request.getParameter("items[" + itemCount + "].itemId") != null) {
+                itemCount++;
+            }
 
-            if (itemIds != null && quantities != null) {
-                for (int i = 0; i < itemIds.length; i++) {
+            // Retrieve items based on the count
+            for (int i = 0; i < itemCount; i++) {
+                String itemIdStr = request.getParameter("items[" + i + "].itemId");
+                String quantityStr = request.getParameter("items[" + i + "].quantity");
+
+                if (itemIdStr != null && quantityStr != null) {
                     Item item = new Item();
-                    item.setId(Integer.parseInt(itemIds[i]));
-                    item.setStock(Integer.parseInt(quantities[i])); // Assuming stock refers to the quantity
+                    item.setId(Integer.parseInt(itemIdStr));
+                    item.setStock(Integer.parseInt(quantityStr)); // Assuming stock refers to the quantity
                     items.add(item);
                 }
             }
