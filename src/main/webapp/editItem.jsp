@@ -40,9 +40,16 @@
             <input type="number" id="stock" name="itemStock" value="<%= item.getStock() %>" class="w-full px-4 py-2 border rounded-lg">
         </div>
 
-        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+        <a href="../items?" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded ml-2 w-40">
+            Back to Home
+        </a>
+
+        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ml-2 w-40">
             Save Changes
         </button>
+
+
+
     </form>
 </div>
 
