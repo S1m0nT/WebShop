@@ -68,10 +68,13 @@ public class StaffItemServlet extends HttpServlet {
         int itemId = Integer.parseInt(request.getParameter("itemId"));
         String itemName = request.getParameter("itemName");
         String itemDescription = request.getParameter("itemDescription");
+        String itemCategory = request.getParameter( "itemCategory" );
         double itemPrice = Double.parseDouble(request.getParameter("itemPrice"));
         int itemStock = Integer.parseInt(request.getParameter("itemStock"));
 
-        Item item = new Item(itemId, itemName, itemDescription, itemPrice, itemStock);
+        System.out.println("category is: " + itemCategory );
+
+        Item item = new Item(itemId, itemName, itemDescription, itemCategory, itemPrice, itemStock);
         try {
             itemService.updateItem(item);
         } catch (SQLException e) {

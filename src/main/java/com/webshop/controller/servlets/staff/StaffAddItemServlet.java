@@ -29,10 +29,11 @@ public class StaffAddItemServlet extends HttpServlet {
 
         String name = request.getParameter("name");
         String description = request.getParameter("description");
+        String category = request.getParameter( "category" );
         double price = Double.parseDouble(request.getParameter("price"));
         int stock = Integer.parseInt(request.getParameter("stock"));
 
-        Item newItem = new Item(name, description, price, stock);
+        Item newItem = new Item(name, description, category, price, stock);
 
         try {
             itemService.addItem(newItem);

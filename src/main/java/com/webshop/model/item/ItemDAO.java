@@ -58,14 +58,15 @@ public class ItemDAO {
      * @param item the item to be inserted
      */
     public void insertItem(Item item) {
-        String sql = "INSERT INTO Item(name, description, price, stock) VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO Item(name, description, category, price, stock) VALUES(?, ?, ?, ?,?)";
 
         try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
-            pstmt.setDouble(3, item.getPrice());
-            pstmt.setInt(4, item.getStock());
+            pstmt.setString( 3,item.getCategory() );
+            pstmt.setDouble(4, item.getPrice());
+            pstmt.setInt(5, item.getStock());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -91,6 +92,7 @@ public class ItemDAO {
                         rs.getInt("id"),
                         rs.getString("name"),
                         rs.getString("description"),
+                        rs.getString( "category" ),
                         rs.getDouble("price"),
                         rs.getInt("stock"));
                 itemList.add(item);
@@ -108,15 +110,16 @@ public class ItemDAO {
      * @return the updated item
      */
     public Item updateItem(Item item) {
-        String sql = "UPDATE Item SET name = ?, description = ?, price = ?, stock = ? WHERE id = ?";
+        String sql = "UPDATE Item SET name = ?, description = ?, category = ?, price = ?, stock = ? WHERE id = ?";
 
         try (Connection conn = dbConnection.connect();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, item.getName());
             pstmt.setString(2, item.getDescription());
-            pstmt.setDouble(3, item.getPrice());
-            pstmt.setInt(4, item.getStock());
-            pstmt.setInt(5, item.getId());
+            pstmt.setString( 3,item.getCategory() );
+            pstmt.setDouble(4, item.getPrice());
+            pstmt.setInt(5, item.getStock());
+            pstmt.setInt(6, item.getId());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e.getMessage());
@@ -162,6 +165,7 @@ public class ItemDAO {
                         rs.getInt("id"),
                         rs.getString("name"),
                         rs.getString("description"),
+                        rs.getString( "category" ),
                         rs.getDouble("price"),
                         rs.getInt("stock"));
             }

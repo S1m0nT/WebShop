@@ -85,10 +85,11 @@ public class CartServlet extends HttpServlet {
         int id = Integer.parseInt(request.getParameter("id"));
         String name = request.getParameter("name");
         String description = request.getParameter("description");
+        String category = request.getParameter( "category" );
         double price = Double.parseDouble(request.getParameter("price"));
         int stock = Integer.parseInt(request.getParameter("stock"));
 
-        Item newItem = new Item(id, name, description, price, stock);
+        Item newItem = new Item(id, name, description, category, price, stock);
 
         if ("add".equals(action)) {
             if (cart.addItemToCart(newItem)) {
