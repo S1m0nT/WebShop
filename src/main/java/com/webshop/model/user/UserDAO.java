@@ -17,7 +17,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserDAO {
-    private static final String URL = "jdbc:sqlite:database/webshop.db"; // Path to your SQLite database
     private DatabaseConnection dbConnection = new DatabaseConnection();
 
     /**

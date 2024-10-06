@@ -12,14 +12,16 @@ import java.io.IOException;
 import java.sql.SQLException;
 
 /**
- * The {@code AdminDeleteUserServlet} class handles requests for deleting users
- * from the system by admin users. This servlet processes HTTP POST requests
- * made to the {@code /admin/deleteUser} endpoint.
+ * The {@code AdminDeleteUserServlet} class handles requests for deleting orders
+ * from the system by staff members. This servlet processes HTTP POST requests
+ * made to the {@code /staff/deleteOrder} endpoint.
  *
  * <p>
- * Upon receiving a request, it extracts the username of the user to be deleted,
- * calls the {@code UserService} to perform the deletion, and then redirects the
- * admin back to the user management page.
+ * Upon receiving a request, it extracts the order id of the order to be
+ * deleted,
+ * calls the {@code OrderService} to perform the deletion, and then redirects
+ * the
+ * admin back to the order management page.
  * </p>
  */
 @WebServlet("/staff/deleteOrder")

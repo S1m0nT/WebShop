@@ -8,11 +8,17 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+/**
+ * The {@code DatabaseConnection} class provides methods to connect to and
+ * interact
+ * with a SQLite database. It initializes the database schema from an SQL file
+ * and manages the connection lifecycle.
+ */
 public class DatabaseConnection {
 
     private static String URL = "jdbc:sqlite:C:/Program Files/Apache Software Foundation/Tomcat 10.1/webapps/webshop-1.0/WEB-INF/database/webshop.db"; // Development
 
-    // To initiate the SQL_File_PATH u need to use this:
+    // To initiate the SQL_FILE_PATH you need to use this:
     private static final String SQL_FILE_PATH = "C:/Code/lab1/lab1/src/main/webapp/WEB-INF/database/schema.sql"; // Development
 
     private static boolean isDatabaseInit = false;
@@ -21,6 +27,13 @@ public class DatabaseConnection {
 
     private Connection conn;
 
+    /**
+     * Establishes a connection to the SQLite database. If the connection is not
+     * already established or is closed, it attempts to connect and initializes
+     * the database if it has not been initialized yet.
+     *
+     * @return the {@code Connection} object to the database
+     */
     public Connection connect() {
         try {
             if (this.conn == null || this.conn.isClosed()) {
@@ -39,6 +52,9 @@ public class DatabaseConnection {
         return this.conn;
     }
 
+    /**
+     * Closes the database connection if it is open.
+     */
     public void disconnect() {
         try {
             if (this.conn != null && !this.conn.isClosed()) {
@@ -50,6 +66,10 @@ public class DatabaseConnection {
         }
     }
 
+    /**
+     * Initializes the database schema by reading SQL statements from a specified
+     * SQL file and executing them.
+     */
     public void initDatabase() {
         // Read SQL file
         StringBuilder sqlBuilder = new StringBuilder();
@@ -75,6 +95,11 @@ public class DatabaseConnection {
         }
     }
 
+    /**
+     * Returns the database URL.
+     *
+     * @return the database URL as a {@code String}
+     */
     public String getUrl() {
         return URL;
     }

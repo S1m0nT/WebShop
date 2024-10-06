@@ -1,9 +1,6 @@
 package com.webshop.model.order;
 
 import com.webshop.model.item.Item;
-import com.webshop.model.item.ItemDAO;
-import com.webshop.model.user.User;
-import com.webshop.model.user.UserRole;
 import com.webshop.model.utils.DatabaseConnection;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -16,13 +13,29 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Data Access Object (DAO) class for managing the interactions with the
+ * 'PurchaseOrder' table
+ * in the database. This class is responsible for inserting, retrieving,
+ * updating, and deleting
+ * order data from the database.
+ */
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderDAO {
 
+    /**
+     * Connection to the database used for executing SQL queries.
+     */
     private DatabaseConnection dbConnection = new DatabaseConnection();
 
-    // Execute SQL file to create the table
+    /**
+     * Reads and executes an SQL script from a file to create the 'PurchaseOrder'
+     * table in the database.
+     * 
+     * @param sqlFilePath the path to the SQL file that contains the SQL commands to
+     *                    create the table.
+     */
     public void createTableFromSQLFile(String sqlFilePath) {
         StringBuilder sqlBuilder = new StringBuilder();
 
@@ -36,7 +49,7 @@ public class OrderDAO {
             return;
         }
 
-        // Execute the SQL
+        // Execute the SQL commands to create the table
         try (Connection conn = this.dbConnection.connect();
                 Statement stmt = conn.createStatement()) {
             stmt.execute(sqlBuilder.toString());
@@ -46,6 +59,14 @@ public class OrderDAO {
         }
     }
 
+    /**
+     * Inserts a new order and its associated items into the 'PurchaseOrder' and
+     * 'OrderItem' tables.
+     * 
+     * @param order the order to be inserted into the database.
+     * @return true if the order was successfully inserted, false otherwise.
+     * @throws SQLException if any SQL error occurs during the transaction.
+     */
     public boolean insertOrder(Order order) throws SQLException {
         String insertOrderSQL = "INSERT INTO PurchaseOrder(user_id, total_price, date_column) VALUES(?, ?, ?)";
         String insertOrderItemSQL = "INSERT INTO OrderItem(order_id, item_id, quantity) VALUES(?, ?, ?)";
@@ -53,11 +74,11 @@ public class OrderDAO {
         try (Connection conn = dbConnection.connect();
                 PreparedStatement orderStmt = conn.prepareStatement(insertOrderSQL, Statement.RETURN_GENERATED_KEYS)) {
 
-            conn.setAutoCommit(false);
+            conn.setAutoCommit(false); // Start transaction
 
             orderStmt.setInt(1, order.getUserId());
             orderStmt.setDouble(2, order.getTotalPrice());
-            orderStmt.setString(3, (order.getDate().toString()));
+            orderStmt.setString(3, (order.getDate().toString())); // Use ISO 8601 format for date
             orderStmt.executeUpdate();
 
             ResultSet generatedKeys = orderStmt.getGeneratedKeys();
@@ -65,7 +86,7 @@ public class OrderDAO {
                 int orderId = generatedKeys.getInt(1);
 
                 try (PreparedStatement orderItemStmt = conn.prepareStatement(insertOrderItemSQL)) {
-
+                    // Insert each item in the order
                     for (Item item : order.getItems()) {
                         orderItemStmt.setInt(1, orderId);
                         orderItemStmt.setInt(2, item.getId());
@@ -74,15 +95,15 @@ public class OrderDAO {
                         if (orderItemStmt.executeUpdate() == 0) {
                             throw new SQLException("Failed to insert OrderItem");
                         }
-                        updateStock(item, conn);
+                        updateStock(item, conn); // Update the stock for each item
                     }
 
-                    conn.commit();
+                    conn.commit(); // Commit transaction
                     System.out.println("Transaction complete");
                     return true;
                 } catch (SQLException e) {
                     System.out.println("Error inserting into OrderItem table or updating stock: " + e.getMessage());
-                    conn.rollback();
+                    conn.rollback(); // Rollback on failure
                     System.out.println("Transaction rolled back successfully");
                     return false;
                 }
@@ -96,11 +117,19 @@ public class OrderDAO {
         }
     }
 
+    /**
+     * Updates the stock of an item in the 'Item' table after an order has been
+     * placed.
+     * 
+     * @param item the item whose stock is to be updated.
+     * @param conn the database connection used for executing the update query.
+     * @throws SQLException if any SQL error occurs while updating the stock.
+     */
     private void updateStock(Item item, Connection conn) throws SQLException {
         String updateStockSQL = "UPDATE Item SET stock = stock - ? WHERE id = ?";
 
         try (PreparedStatement updateStmt = conn.prepareStatement(updateStockSQL)) {
-            updateStmt.setInt(1, item.getStock());
+            updateStmt.setInt(1, item.getStock()); // Reduce stock by the quantity ordered
             updateStmt.setInt(2, item.getId());
 
             int rowsAffected = updateStmt.executeUpdate();
@@ -112,6 +141,12 @@ public class OrderDAO {
         }
     }
 
+    /**
+     * Retrieves all orders from the 'PurchaseOrder' table.
+     * 
+     * @return a list of all orders found in the database.
+     * @throws SQLException if any SQL error occurs during the retrieval.
+     */
     public List<Order> getAllOrders() throws SQLException {
         String sql = "SELECT * FROM PurchaseOrder";
         List<Order> orderList = new ArrayList<>();
@@ -129,11 +164,11 @@ public class OrderDAO {
                         orderId,
                         rs.getInt("user_id"),
                         rs.getDouble("total_price"),
-                        Instant.parse(rs.getString("date_column")));
+                        Instant.parse(rs.getString("date_column"))); // Parse date string to Instant
 
                 // Fetch items associated with this order
                 List<Item> items = getOrderItems(conn, orderId);
-                order.setItems(items);
+                order.setItems(items); // Set items for the order
 
                 // Add the order to the order list
                 orderList.add(order);
@@ -144,6 +179,15 @@ public class OrderDAO {
         return orderList;
     }
 
+    /**
+     * Retrieves the items associated with a specific order from the 'OrderItem'
+     * table.
+     * 
+     * @param conn    the database connection used for executing the query.
+     * @param orderId the ID of the order whose items are to be retrieved.
+     * @return a list of items associated with the given order.
+     * @throws SQLException if any SQL error occurs during the retrieval.
+     */
     private List<Item> getOrderItems(Connection conn, int orderId) throws SQLException {
         String itemSql = "SELECT * FROM OrderItem WHERE order_id = ?";
         List<Item> itemList = new ArrayList<>();
@@ -164,6 +208,11 @@ public class OrderDAO {
         return itemList;
     }
 
+    /**
+     * Deletes an order from the 'PurchaseOrder' table based on the given order ID.
+     * 
+     * @param orderId the ID of the order to be deleted.
+     */
     public void deleteOrder(int orderId) {
         String sql = "DELETE FROM PurchaseOrder WHERE order_id = ?";
 
@@ -175,5 +224,4 @@ public class OrderDAO {
             System.out.println(e.getMessage());
         }
     }
-
 }

@@ -18,7 +18,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The {@code OrderServlet} class handles HTTP requests for creating orders.
+ * The {@code OrderServlet} class handles HTTP requests for creating and
+ * retrieving orders.
+ * It manages the order creation process and interacts with the
+ * {@link OrderService} to
+ * perform necessary operations on order data.
  */
 @WebServlet("/order")
 public class OrderServlet extends HttpServlet {
@@ -47,15 +51,12 @@ public class OrderServlet extends HttpServlet {
      * </p>
      *
      * @param request  the {@code HttpServletRequest} object that contains the
-     *                 request
-     *                 made by the client
+     *                 request made by the client
      * @param response the {@code HttpServletResponse} object that contains the
-     *                 response
-     *                 to send to the client
+     *                 response to send to the client
      * @throws ServletException if an error occurs while handling the request
      * @throws IOException      if an input or output error occurs while processing
-     *                          the
-     *                          request
+     *                          the request
      */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -93,6 +94,22 @@ public class OrderServlet extends HttpServlet {
         }
     }
 
+    /**
+     * Handles HTTP GET requests for retrieving all orders.
+     *
+     * <p>
+     * This method fetches all orders from the database and forwards the request
+     * to the {@code orders.jsp} page to display the list of orders.
+     * </p>
+     *
+     * @param request  the {@code HttpServletRequest} object that contains the
+     *                 request made by the client
+     * @param response the {@code HttpServletResponse} object that contains the
+     *                 response to send to the client
+     * @throws ServletException if an error occurs while handling the request
+     * @throws IOException      if an input or output error occurs while processing
+     *                          the request
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
