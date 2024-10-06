@@ -33,9 +33,10 @@
             <%
                 if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
             %>
-            <a href="orders.jsp" class="text-blue-600 font-bold">
+            <a href="${pageContext.request.contextPath}/staff/manageOrders" class="text-blue-600 font-bold">
                 Manage Orders
             </a>
+
             <%
                 }
             %>
