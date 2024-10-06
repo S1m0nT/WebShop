@@ -47,7 +47,7 @@ public class OrderDAO {
     }
 
     public boolean insertOrder(Order order) throws SQLException {
-        String insertOrderSQL = "INSERT INTO PurchaseOrder(user_id, total_price) VALUES(?, ?)";
+        String insertOrderSQL = "INSERT INTO PurchaseOrder(user_id, total_price, date_column) VALUES(?, ?, ?)";
         String insertOrderItemSQL = "INSERT INTO OrderItem(order_id, item_id, quantity) VALUES(?, ?, ?)";
 
         try (Connection conn = dbConnection.connect();
@@ -57,6 +57,7 @@ public class OrderDAO {
 
             orderStmt.setInt(1, order.getUserId());
             orderStmt.setDouble(2, order.getTotalPrice());
+            orderStmt.setString(3, (order.getDate().toString()));
             orderStmt.executeUpdate();
 
             ResultSet generatedKeys = orderStmt.getGeneratedKeys();
@@ -112,7 +113,67 @@ public class OrderDAO {
     }
 
     public List<Order> getAllOrders() throws SQLException {
-        return null;
+        String sql = "SELECT * FROM PurchaseOrder";
+        List<Order> orderList = new ArrayList<>();
+
+        try (Connection conn = dbConnection.connect();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
+
+            // Loop through the result set and create order objects
+            while (rs.next()) {
+                int orderId = rs.getInt("order_id");
+
+                // Create an Order object
+                Order order = new Order(
+                        orderId,
+                        rs.getInt("user_id"),
+                        rs.getDouble("total_price"),
+                        Instant.parse(rs.getString("date_column")));
+
+                // Fetch items associated with this order
+                List<Item> items = getOrderItems(conn, orderId);
+                order.setItems(items);
+
+                // Add the order to the order list
+                orderList.add(order);
+            }
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        return orderList;
+    }
+
+    private List<Item> getOrderItems(Connection conn, int orderId) throws SQLException {
+        String itemSql = "SELECT * FROM OrderItem WHERE order_id = ?";
+        List<Item> itemList = new ArrayList<>();
+
+        try (PreparedStatement pstmt = conn.prepareStatement(itemSql)) {
+            pstmt.setInt(1, orderId);
+            ResultSet itemRs = pstmt.executeQuery();
+
+            // Loop through the result set and create item objects
+            while (itemRs.next()) {
+                Item item = new Item(
+                        itemRs.getInt("item_id"),
+                        itemRs.getString("item_name"),
+                        itemRs.getInt("quantity"));
+                itemList.add(item);
+            }
+        }
+        return itemList;
+    }
+
+    public void deleteOrder(int orderId) {
+        String sql = "DELETE FROM PurchaseOrder WHERE order_id = ?";
+
+        try (Connection conn = dbConnection.connect();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, orderId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
 }

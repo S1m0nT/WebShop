@@ -10,4 +10,6 @@ public interface OrderService {
     boolean addOrder(Order order) throws SQLException;
 
     Order getOrder(int orderId) throws SQLException;
+
+    void deleteOrder(int orderId) throws SQLException;
 }

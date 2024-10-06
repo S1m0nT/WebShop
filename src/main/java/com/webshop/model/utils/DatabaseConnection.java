@@ -13,7 +13,7 @@ public class DatabaseConnection {
     private static String URL = "jdbc:sqlite:C:/Program Files/Apache Software Foundation/Tomcat 10.1/webapps/webshop-1.0/WEB-INF/database/webshop.db"; // Development
 
     // To initiate the SQL_File_PATH u need to use this:
-    private static final String SQL_FILE_PATH = "C:/Code/lab1/lab1/src/main/webapp/WEB-INF/database/schema.sql";
+    private static final String SQL_FILE_PATH = "C:/Code/lab1/lab1/src/main/webapp/WEB-INF/database/schema.sql"; // Development
 
     private static boolean isDatabaseInit = false;
     // private static final String SQL_FILE_PATH = System.getenv( "SQL_FILE_PATH" );
@@ -25,13 +25,13 @@ public class DatabaseConnection {
         try {
             if (this.conn == null || this.conn.isClosed()) {
                 // For some reason, need to download sqlite
-                Class.forName( "org.sqlite.JDBC" );
-                this.conn = DriverManager.getConnection( URL );
-//                if(!isDatabaseInit) {
-//                    initDatabase();
-//                    isDatabaseInit = true;
-//                }
-                System.out.println( "Successfully connected to the database." );
+                Class.forName("org.sqlite.JDBC");
+                this.conn = DriverManager.getConnection(URL);
+                if (!isDatabaseInit) {
+                    initDatabase();
+                    isDatabaseInit = true;
+                }
+                System.out.println("Successfully connected to the database.");
             }
         } catch (SQLException | ClassNotFoundException e) {
             System.out.println("Error connecting to the database: " + e.getMessage());

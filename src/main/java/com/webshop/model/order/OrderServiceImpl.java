@@ -19,7 +19,7 @@ public class OrderServiceImpl implements OrderService {
         return orderDAO.getAllOrders();
     }
 
-    //TODO: Transaktion
+    // TODO: Transaktion
     @Override
     public boolean addOrder(Order order) throws SQLException {
         return orderDAO.insertOrder(order);
@@ -29,6 +29,11 @@ public class OrderServiceImpl implements OrderService {
     public Order getOrder(int orderId) throws SQLException {
         // return OrderDAO.getOrderById(orderId);
         return null;
+    }
+
+    @Override
+    public void deleteOrder(int orderId) throws SQLException {
+        orderDAO.deleteOrder(orderId);
     }
 
 }

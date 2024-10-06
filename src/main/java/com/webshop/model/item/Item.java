@@ -19,12 +19,18 @@ public class Item implements Comparable<Item> {
     private double price;
     private int stock;
 
-    public Item( String name, String description, String category, double price, int stock ) {
+    public Item(String name, String description, String category, double price, int stock) {
         this.name = name;
         this.description = description;
         this.category = category;
         this.price = price;
         this.stock = stock;
+    }
+
+    public Item(int itemId, String name, int quantity) {
+        this.id = itemId;
+        this.name = name;
+        this.stock = quantity;
     }
 
     /**

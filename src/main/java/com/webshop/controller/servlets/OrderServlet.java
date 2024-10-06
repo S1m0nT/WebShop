@@ -5,6 +5,7 @@ import com.webshop.model.order.Order;
 import com.webshop.model.order.OrderService;
 import com.webshop.model.order.OrderServiceImpl;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -89,6 +90,19 @@ public class OrderServlet extends HttpServlet {
             response.sendRedirect("orderplaced.jsp");
         } catch (SQLException e) {
             throw new ServletException("Database error: " + e.getMessage());
+        }
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        try {
+            List<Order> orders = orderService.getAllOrders();
+            request.setAttribute("orders", orders);
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/orders.jsp");
+            dispatcher.forward(request, response);
+        } catch (SQLException e) {
+            throw new ServletException(e);
         }
     }
 }

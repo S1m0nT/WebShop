@@ -30,6 +30,15 @@
             <%
                 }
             %>
+            <%
+                if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
+            %>
+            <a href="orders.jsp" class="text-blue-600 font-bold">
+                Manage Orders
+            </a>
+            <%
+                }
+            %>
         </div>
         <div class="flex space-x-4 items-center">
 
