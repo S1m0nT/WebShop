@@ -27,6 +27,13 @@ public class StaffDeleteOrderServlet extends HttpServlet {
 
     private OrderService orderService = new OrderServiceImpl();
 
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        // Hantera GET-förfrågan för att visa orders som kan tas bort
+        request.getRequestDispatcher("/orders.jsp").forward(request, response);
+    }
+
     /**
      * Handles HTTP POST requests to delete a order.
      *
@@ -57,7 +64,7 @@ public class StaffDeleteOrderServlet extends HttpServlet {
 
         try {
             orderService.deleteOrder(orderId);
-            response.sendRedirect("orders.jsp");
+            response.sendRedirect(request.getContextPath() + "/orders.jsp");
         } catch (SQLException e) {
             throw new ServletException("Error deleting order", e);
         }

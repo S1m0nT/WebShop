@@ -2,6 +2,7 @@
 <%@ page import="com.webshop.model.item.Item" %>
 <%@ page import="com.webshop.model.cart.Cart" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.webshop.model.user.UserRole" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -18,9 +19,25 @@
             <a href="items?" class="text-blue-600 font-bold">
                 Home
             </a>
+            <%
+                UserRole userRole = (UserRole) session.getAttribute("userRole");
+                if (userRole == UserRole.ADMIN) {
+            %>
             <a href="admin/manageUsers?" class="text-blue-600 font-bold">
                 Manage Users
             </a>
+            <%
+                }
+            %>
+            <%
+                if (userRole == UserRole.ADMIN || userRole == UserRole.STOREMAN) {
+            %>
+            <a href="staff/deleteOrder" class="text-blue-600 font-bold">
+                Manage Orders
+            </a>
+            <%
+                }
+            %>
         </div>
         <div class="flex space-x-4 items-center">
 

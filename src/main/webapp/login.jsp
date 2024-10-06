@@ -43,7 +43,6 @@
             </form>
         </div>
 
-        <!-- Error message scriptlet: Check if param.error is "1" -->
         <%
             String errorParam = request.getParameter("error");
             if ("1".equals(errorParam)) {
