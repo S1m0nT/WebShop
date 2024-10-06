@@ -27,15 +27,6 @@ public interface OrderService {
     boolean addOrder(Order order) throws SQLException;
 
     /**
-     * Retrieves a specific order by its ID from the database.
-     * 
-     * @param orderId the ID of the order to be retrieved.
-     * @return the {@link Order} object corresponding to the given order ID.
-     * @throws SQLException if any SQL error occurs during the retrieval process.
-     */
-    Order getOrder(int orderId) throws SQLException;
-
-    /**
      * Deletes a specific order by its ID from the database.
      * 
      * @param orderId the ID of the order to be deleted.
