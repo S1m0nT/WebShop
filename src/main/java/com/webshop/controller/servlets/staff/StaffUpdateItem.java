@@ -1,6 +1,7 @@
 package com.webshop.controller.servlets.staff;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import com.webshop.model.item.ItemService;
 import com.webshop.model.item.ItemServiceImpl;
 import jakarta.servlet.ServletException;
@@ -45,7 +46,7 @@ public class StaffUpdateItem extends HttpServlet {
         double itemPrice = Double.parseDouble(request.getParameter("itemPrice"));
         int itemStock = Integer.parseInt(request.getParameter("itemStock"));
 
-        Item item = new Item(itemId, itemName, itemDescription, itemCategory, itemPrice, itemStock);
+        ItemDTO item = new ItemDTO(itemId, itemName, itemDescription, itemCategory, itemPrice, itemStock);
         try {
             itemService.updateItem(item);
         } catch (SQLException e) {

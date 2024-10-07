@@ -1,8 +1,8 @@
+<%@ page import="com.webshop.model.item.ItemDTO" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.webshop.model.item.Item" %>
 
 <%
-    Item item = (Item) request.getAttribute("item");
+    ItemDTO item = (ItemDTO ) request.getAttribute("item");
 %>
 
 <!DOCTYPE html>

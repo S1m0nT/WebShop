@@ -45,7 +45,7 @@ public class UserServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List<User> users = userService.getAllUsers();
+            List<UserDTO> users = userService.getAllUsers();
             request.setAttribute("users", users);
             RequestDispatcher dispatcher = request.getRequestDispatcher("users.jsp");
             dispatcher.forward(request, response);

@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.webshop.model.user.User" %>
 <%@ page import="java.util.List" %>
+<%@ page import="com.webshop.model.user.UserDTO" %>
 
 
 <!DOCTYPE html>
@@ -61,9 +61,9 @@
                 </thead>
                 <tbody>
                 <%
-                    List<User> users = (List<User>) request.getAttribute("users");
+                    List<UserDTO> users = (List< UserDTO >) request.getAttribute("users");
                     if (users != null && !users.isEmpty()) {
-                        for (User user : users) {
+                        for (UserDTO user : users) {
                 %>
                 <tr class="text-center border-b">
                     <td class="px-4 py-2"><%= user.getId() %></td>

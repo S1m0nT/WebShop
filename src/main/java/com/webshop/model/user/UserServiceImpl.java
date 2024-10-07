@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -18,6 +19,7 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private UserDAO userDAO = new UserDAO();
+    private UserDTO userDTO = new UserDTO(  );
 
     /**
      * Retrieves a user by their username.
@@ -27,8 +29,9 @@ public class UserServiceImpl implements UserService {
      * @throws SQLException if there is an error interacting with the database
      */
     @Override
-    public User findUserByUsername(String username) throws SQLException {
-        return userDAO.getUserByUsername(username);
+    public UserDTO findUserByUsername(String username) throws SQLException {
+        User user = userDAO.getUserByUsername(username);
+        return new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() );
     }
 
     /**
@@ -38,8 +41,14 @@ public class UserServiceImpl implements UserService {
      * @throws SQLException if there is an error interacting with the database
      */
     @Override
-    public List<User> getAllUsers() throws SQLException {
-        return userDAO.findAllUsers();
+    public List<UserDTO> getAllUsers() throws SQLException {
+        List<User> userList = userDAO.findAllUsers();
+        List<UserDTO> userListDTO = new ArrayList<>();
+
+        for ( User user : userList ){
+            userListDTO.add(new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() ));
+        }
+        return userListDTO;
     }
 
     /**
@@ -64,14 +73,14 @@ public class UserServiceImpl implements UserService {
      * @return the authenticated {@code User} object if successful, {@code null}
      *         otherwise
      */
-    public User authenticateUser(String username, String password) {
+    public UserDTO authenticateUser(String username, String password) {
         User user = userDAO.getUserByUsername(username);
+        UserDTO userDTO = new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() );
 
-        // TODO: Move this to userDAO
-        if (user != null) {
-            boolean isPasswordValid = CryptoUtils.verifyPassword(password, user.getPasswordHash());
+        if (userDTO != null) {
+            boolean isPasswordValid = CryptoUtils.verifyPassword(password, userDTO.getPasswordHash());
             if (isPasswordValid) {
-                return user;
+                return userDTO;
             } else {
                 System.out.println("Invalid password");
             }

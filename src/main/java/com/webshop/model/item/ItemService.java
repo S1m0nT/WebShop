@@ -16,7 +16,7 @@ public interface ItemService {
      * @return a list of all items
      * @throws SQLException if a database access error occurs
      */
-    List<Item> getAllItems() throws SQLException;
+    List<ItemDTO> getAllItems() throws SQLException;
 
     /**
      * Adds a new item to the system.
@@ -24,7 +24,7 @@ public interface ItemService {
      * @param item the item to be added
      * @throws SQLException if a database access error occurs
      */
-    void addItem(Item item) throws SQLException;
+    void addItem(ItemDTO item) throws SQLException;
 
     /**
      * Retrieves a specific item by its ID.
@@ -33,7 +33,7 @@ public interface ItemService {
      * @return the item with the specified ID, or {@code null} if not found
      * @throws SQLException if a database access error occurs
      */
-    Item getItem(int itemId) throws SQLException;
+    ItemDTO getItem(int itemId) throws SQLException;
 
     /**
      * Updates an existing item in the system.
@@ -42,5 +42,5 @@ public interface ItemService {
      * @return the updated item
      * @throws SQLException if a database access error occurs
      */
-    Item updateItem(Item item) throws SQLException;
+    ItemDTO updateItem(ItemDTO item) throws SQLException;
 }

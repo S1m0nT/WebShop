@@ -31,8 +31,7 @@ public class RegisterUserServlet extends HttpServlet {
      */
     @Override
     public void init() throws ServletException {
-        UserDAO userDAO = new UserDAO();
-        userService = new UserServiceImpl(userDAO);
+        userService = new UserServiceImpl();
     }
 
     /**

@@ -1,8 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="com.webshop.model.item.Item" %>
 <%@ page import="com.webshop.model.cart.Cart" %>
 <%@ page import="java.util.List" %>
 <%@ page import="com.webshop.model.user.UserRole" %>
+<%@ page import="com.webshop.model.item.ItemDTO" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -96,9 +96,9 @@
                     </thead>
                     <tbody>
                     <%
-                        List<Item> items = (List<Item>) request.getAttribute("items");
+                        List< ItemDTO > items = (List<ItemDTO>) request.getAttribute("items");
                         if (items != null) {
-                            for (Item item : items) {
+                            for (ItemDTO item : items) {
                     %>
                     <tr class="text-center border-b">
                         <td class="px-4 py-2"><%= item.getName() %></td>

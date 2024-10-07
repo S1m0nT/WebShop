@@ -1,6 +1,7 @@
 package com.webshop.controller.servlets.staff;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import com.webshop.model.item.ItemService;
 import com.webshop.model.item.ItemServiceImpl;
 import jakarta.servlet.ServletException;
@@ -78,7 +79,7 @@ public class StaffAddItemServlet extends HttpServlet {
         double price = Double.parseDouble(request.getParameter("price"));
         int stock = Integer.parseInt(request.getParameter("stock"));
 
-        Item newItem = new Item(name, description, category, price, stock);
+        ItemDTO newItem = new ItemDTO(name, description, category, price, stock);
 
         try {
             itemService.addItem(newItem);

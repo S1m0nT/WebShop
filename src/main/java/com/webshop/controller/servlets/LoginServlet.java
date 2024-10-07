@@ -1,6 +1,6 @@
 package com.webshop.controller.servlets;
 
-import com.webshop.model.user.User;
+import com.webshop.model.user.UserDTO;
 import com.webshop.model.user.UserService;
 import com.webshop.model.user.UserServiceImpl;
 import jakarta.servlet.*;
@@ -38,15 +38,15 @@ public class LoginServlet extends HttpServlet {
         String username = request.getParameter("username").trim();
         String password = request.getParameter("password").trim();
 
-        // Authenticate the user
-        User user = userService.authenticateUser(username, password);
+        // Authenticate the userDTO
+        UserDTO userDTO = userService.authenticateUser(username, password);
 
-        if (user != null) {
-            // Create a session and set user details as session attributes
+        if (userDTO != null) {
+            // Create a session and set userDTO details as session attributes
             HttpSession session = request.getSession();
-            session.setAttribute("username", user.getUsername());
-            session.setAttribute("userRole", user.getUserRole());
-            session.setAttribute("userId", user.getId());
+            session.setAttribute("username", userDTO.getUsername());
+            session.setAttribute("userRole", userDTO.getUserRole());
+            session.setAttribute("userId", userDTO.getId());
             response.sendRedirect("home.jsp"); // Redirect to homepage
         } else {
             response.sendRedirect("login.jsp?error=1"); // Redirect to login page with error

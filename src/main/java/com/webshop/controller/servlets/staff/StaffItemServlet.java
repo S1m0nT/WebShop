@@ -1,6 +1,7 @@
 package com.webshop.controller.servlets.staff;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import com.webshop.model.item.ItemService;
 import com.webshop.model.item.ItemServiceImpl;
 import jakarta.servlet.ServletException;
@@ -38,7 +39,7 @@ public class StaffItemServlet extends HttpServlet {
             throws ServletException, IOException {
 
         int itemId = Integer.parseInt(request.getParameter("itemId"));
-        Item item;
+        ItemDTO item;
         try {
             item = itemService.getItem(itemId);
         } catch (SQLException e) {
@@ -74,7 +75,7 @@ public class StaffItemServlet extends HttpServlet {
 
         System.out.println("category is: " + itemCategory );
 
-        Item item = new Item(itemId, itemName, itemDescription, itemCategory, itemPrice, itemStock);
+        ItemDTO item = new ItemDTO(itemId, itemName, itemDescription, itemCategory, itemPrice, itemStock);
         try {
             itemService.updateItem(item);
         } catch (SQLException e) {

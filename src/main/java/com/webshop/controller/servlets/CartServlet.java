@@ -1,7 +1,7 @@
 package com.webshop.controller.servlets;
 
 import com.webshop.model.cart.Cart;
-import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -47,7 +47,7 @@ public class CartServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<Item> items = cart.getItems();
+        List< ItemDTO > items = cart.getItems();
         double totalPrice = cart.getTotalPrice();
         int totalItems = items.size();
 
@@ -89,7 +89,7 @@ public class CartServlet extends HttpServlet {
         double price = Double.parseDouble(request.getParameter("price"));
         int stock = Integer.parseInt(request.getParameter("stock"));
 
-        Item newItem = new Item(id, name, description, category, price, stock);
+        ItemDTO newItem = new ItemDTO(id, name, description, category, price, stock);
 
         if ("add".equals(action)) {
             if (cart.addItemToCart(newItem)) {

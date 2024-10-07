@@ -1,6 +1,7 @@
 package com.webshop.controller.servlets;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import com.webshop.model.item.ItemService;
 import com.webshop.model.item.ItemServiceImpl;
 import jakarta.servlet.*;
@@ -49,7 +50,7 @@ public class ItemServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List<Item> items = itemService.getAllItems();
+            List<ItemDTO> items = itemService.getAllItems();
             request.setAttribute("items", items);
             RequestDispatcher dispatcher = request.getRequestDispatcher("/home.jsp");
             dispatcher.forward(request, response);
@@ -79,7 +80,7 @@ public class ItemServlet extends HttpServlet {
             double price = Double.parseDouble(request.getParameter("price"));
             int stock = Integer.parseInt(request.getParameter("stock"));
 
-            Item newItem = new Item(id, name, description, category, price, stock);
+            ItemDTO newItem = new ItemDTO(id, name, description, category, price, stock);
             itemService.addItem(newItem);
 
             response.sendRedirect("items");

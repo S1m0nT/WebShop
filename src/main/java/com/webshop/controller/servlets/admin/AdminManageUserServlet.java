@@ -1,6 +1,6 @@
 package com.webshop.controller.servlets.admin;
 
-import com.webshop.model.user.User;
+import com.webshop.model.user.UserDTO;
 import com.webshop.model.user.UserService;
 import com.webshop.model.user.UserServiceImpl;
 import jakarta.servlet.ServletException;
@@ -59,7 +59,7 @@ public class AdminManageUserServlet extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            List<User> users = userService.getAllUsers();
+            List< UserDTO > users = userService.getAllUsers();
             request.setAttribute("users", users);
             request.getRequestDispatcher("/adminManageUsers.jsp").forward(request, response);
         } catch (SQLException e) {

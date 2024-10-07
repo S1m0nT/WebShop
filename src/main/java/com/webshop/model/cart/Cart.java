@@ -1,11 +1,10 @@
 package com.webshop.model.cart;
 
+import com.webshop.model.item.ItemDTO;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import java.util.ArrayList;
 import java.util.List;
-import com.webshop.model.item.Item;
-
 /**
  * The {@code Cart} class represents a shopping cart that holds items added by
  * the user.
@@ -16,13 +15,13 @@ import com.webshop.model.item.Item;
 @Data
 @AllArgsConstructor
 public class Cart {
-    private List<Item> items;
+    private List< ItemDTO > items;
 
     /**
      * Constructs a new empty {@code Cart}.
      */
     public Cart() {
-        items = new ArrayList<Item>();
+        items = new ArrayList<ItemDTO>();
     }
 
     /**
@@ -32,7 +31,7 @@ public class Cart {
      */
     public double getTotalPrice() {
         double totalPrice = 0;
-        for (Item item : items) {
+        for (ItemDTO item : items) {
             totalPrice += item.getPrice() * item.getStock();
         }
         return totalPrice;
@@ -47,10 +46,10 @@ public class Cart {
      * @return {@code true} if the item was added successfully, {@code false}
      *         otherwise
      */
-    public boolean addItemToCart(Item newItem) {
+    public boolean addItemToCart(ItemDTO newItem) {
         if (newItem.getStock() == 0)
             return false;
-        for (Item item : items) {
+        for (ItemDTO item : items) {
             if (item.getId() == newItem.getId()) {
                 if (item.getStock() + 1 > newItem.getStock())
                     return false;
@@ -71,7 +70,7 @@ public class Cart {
      *         otherwise
      */
     public boolean removeAllItemsFromCart() {
-        items = new ArrayList<Item>();
+        items = new ArrayList<ItemDTO>();
         return true;
     }
 
@@ -82,7 +81,7 @@ public class Cart {
      * @return {@code true} if the item was removed successfully, {@code false}
      *         otherwise
      */
-    public boolean removeItemFromCart(Item newItem) {
+    public boolean removeItemFromCart(ItemDTO newItem) {
         return items.remove(newItem);
     }
 }

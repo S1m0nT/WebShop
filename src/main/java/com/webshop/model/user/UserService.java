@@ -18,7 +18,7 @@ public interface UserService {
      * @return the {@code User} object if found, {@code null} otherwise
      * @throws SQLException if there is an error interacting with the database
      */
-    User findUserByUsername(String username) throws SQLException;
+    UserDTO findUserByUsername(String username) throws SQLException;
 
     /**
      * Retrieves all users in the system.
@@ -26,7 +26,7 @@ public interface UserService {
      * @return a list of {@code User} objects
      * @throws SQLException if there is an error interacting with the database
      */
-    List<User> getAllUsers() throws SQLException;
+    List<UserDTO> getAllUsers() throws SQLException;
 
     /**
      * Adds a new user to the system.
@@ -47,7 +47,7 @@ public interface UserService {
      * @return the authenticated {@code User} object if successful, {@code null}
      *         otherwise
      */
-    User authenticateUser(String username, String password);
+     UserDTO authenticateUser(String username, String password);
 
     /**
      * Deletes a user from the system by their username.
