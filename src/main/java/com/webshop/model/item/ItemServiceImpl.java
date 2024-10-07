@@ -17,7 +17,7 @@ import java.util.List;
 public class ItemServiceImpl implements ItemService {
 
     private ItemDAO itemDAO = new ItemDAO();
-    private ItemDTO itemDTO = new ItemDTO(  );
+    private ItemDTO itemDTO = new ItemDTO();
 
     /**
      * Retrieves a list of all items from the data source.
@@ -30,8 +30,9 @@ public class ItemServiceImpl implements ItemService {
         List<Item> itemList = itemDAO.getAllItems();
         List<ItemDTO> itemListDTO = new ArrayList<>();
 
-        for ( Item i : itemList ){
-            itemListDTO.add( new ItemDTO( i.getId(),i.getName(),i.getDescription(),i.getCategory(),i.getPrice(),i.getStock() ) );
+        for (Item i : itemList) {
+            itemListDTO.add(new ItemDTO(i.getId(), i.getName(), i.getDescription(), i.getCategory(), i.getPrice(),
+                    i.getStock()));
         }
         return itemListDTO;
     }
@@ -44,7 +45,7 @@ public class ItemServiceImpl implements ItemService {
      */
     @Override
     public void addItem(ItemDTO itemDTO) throws SQLException {
-        Item item = itemConverter( itemDTO );
+        Item item = itemConverter(itemDTO);
         itemDAO.insertItem(item);
     }
 
@@ -59,7 +60,7 @@ public class ItemServiceImpl implements ItemService {
     public ItemDTO getItem(int itemId) throws SQLException {
         Item item = itemDAO.getItemById(itemId);
 
-        return new ItemDTO( item.getId(),
+        return new ItemDTO(item.getId(),
                 item.getName(),
                 item.getDescription(),
                 item.getCategory(),
@@ -76,7 +77,7 @@ public class ItemServiceImpl implements ItemService {
      */
     @Override
     public ItemDTO updateItem(ItemDTO itemDTO) throws SQLException {
-        Item item = itemConverter( itemDTO );
+        Item item = itemConverter(itemDTO);
 
         Item updatedItem = itemDAO.updateItem(item);
         return new ItemDTO(updatedItem.getId(),
@@ -87,8 +88,8 @@ public class ItemServiceImpl implements ItemService {
                 updatedItem.getStock());
     }
 
-    private static Item itemConverter( ItemDTO itemDTO ) {
-        Item item = new Item( itemDTO.getId(),
+    private static Item itemConverter(ItemDTO itemDTO) {
+        Item item = new Item(itemDTO.getId(),
                 itemDTO.getName(),
                 itemDTO.getDescription(),
                 itemDTO.getCategory(),

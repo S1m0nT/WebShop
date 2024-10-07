@@ -19,7 +19,7 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private UserDAO userDAO = new UserDAO();
-    private UserDTO userDTO = new UserDTO(  );
+    private UserDTO userDTO = new UserDTO();
 
     /**
      * Retrieves a user by their username.
@@ -31,7 +31,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO findUserByUsername(String username) throws SQLException {
         User user = userDAO.getUserByUsername(username);
-        return new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() );
+        return new UserDTO(user.getId(), user.getUsername(), user.getPasswordHash(), user.getUserRole());
     }
 
     /**
@@ -45,8 +45,8 @@ public class UserServiceImpl implements UserService {
         List<User> userList = userDAO.findAllUsers();
         List<UserDTO> userListDTO = new ArrayList<>();
 
-        for ( User user : userList ){
-            userListDTO.add(new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() ));
+        for (User user : userList) {
+            userListDTO.add(new UserDTO(user.getId(), user.getUsername(), user.getPasswordHash(), user.getUserRole()));
         }
         return userListDTO;
     }
@@ -75,7 +75,7 @@ public class UserServiceImpl implements UserService {
      */
     public UserDTO authenticateUser(String username, String password) {
         User user = userDAO.getUserByUsername(username);
-        UserDTO userDTO = new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() );
+        UserDTO userDTO = new UserDTO(user.getId(), user.getUsername(), user.getPasswordHash(), user.getUserRole());
 
         if (userDTO != null) {
             boolean isPasswordValid = CryptoUtils.verifyPassword(password, userDTO.getPasswordHash());

@@ -15,7 +15,7 @@ public interface OrderService {
      * @return a list of {@link Order} objects representing all orders.
      * @throws SQLException if any SQL error occurs during the retrieval process.
      */
-    List<Order> getAllOrders() throws SQLException;
+    List<OrderDTO> getAllOrders() throws SQLException;
 
     /**
      * Adds a new order to the database.
@@ -24,7 +24,7 @@ public interface OrderService {
      * @return true if the order was successfully added, false otherwise.
      * @throws SQLException if any SQL error occurs during the insertion process.
      */
-    boolean addOrder(Order order) throws SQLException;
+    boolean addOrder(OrderDTO orderDTO) throws SQLException;
 
     /**
      * Deletes a specific order by its ID from the database.
