@@ -19,7 +19,6 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private UserDAO userDAO = new UserDAO();
-    private UserDTO userDTO = new UserDTO(  );
 
     /**
      * Retrieves a user by their username.
@@ -77,15 +76,11 @@ public class UserServiceImpl implements UserService {
         User user = userDAO.getUserByUsername(username);
         UserDTO userDTO = new UserDTO( user.getId(),user.getUsername(),user.getPasswordHash(),user.getUserRole() );
 
-        if (userDTO != null) {
-            boolean isPasswordValid = CryptoUtils.verifyPassword(password, userDTO.getPasswordHash());
-            if (isPasswordValid) {
-                return userDTO;
-            } else {
-                System.out.println("Invalid password");
-            }
+        boolean isPasswordValid = CryptoUtils.verifyPassword( password, userDTO.getPasswordHash( ) );
+        if (isPasswordValid) {
+            return userDTO;
         } else {
-            System.out.println("User not found for username: " + username);
+            System.out.println("Invalid password");
         }
         return null;
     }
