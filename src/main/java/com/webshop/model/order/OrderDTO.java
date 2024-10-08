@@ -32,4 +32,10 @@ public class OrderDTO {
         this.totalPrice = totalPrice;
         this.date = orderDate;
     }
+
+    public OrderDTO(int userId, double totalPrice, List<ItemDTO> items) {
+        this.userId = userId;
+        this.totalPrice = totalPrice;
+        this.items = items;
+    }
 }

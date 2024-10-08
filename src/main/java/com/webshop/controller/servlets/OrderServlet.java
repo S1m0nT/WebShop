@@ -1,7 +1,9 @@
 package com.webshop.controller.servlets;
 
 import com.webshop.model.item.Item;
+import com.webshop.model.item.ItemDTO;
 import com.webshop.model.order.Order;
+import com.webshop.model.order.OrderDTO;
 import com.webshop.model.order.OrderService;
 import com.webshop.model.order.OrderServiceImpl;
 
@@ -64,7 +66,7 @@ public class OrderServlet extends HttpServlet {
         try {
             int userId = Integer.parseInt(request.getParameter("userId"));
             double totalPrice = Double.parseDouble(request.getParameter("totalPrice"));
-            List<Item> items = new ArrayList<>();
+            List<ItemDTO> items = new ArrayList<>();
 
             int itemCount = 0;
             while (request.getParameter("items[" + itemCount + "].itemId") != null) {
@@ -77,7 +79,7 @@ public class OrderServlet extends HttpServlet {
                 String quantityStr = request.getParameter("items[" + i + "].quantity");
 
                 if (itemIdStr != null && quantityStr != null) {
-                    Item item = new Item();
+                    ItemDTO item = new ItemDTO();
                     item.setId(Integer.parseInt(itemIdStr));
                     item.setStock(Integer.parseInt(quantityStr)); // Assuming stock refers to the quantity
                     items.add(item);
@@ -85,7 +87,7 @@ public class OrderServlet extends HttpServlet {
             }
 
             // Create a new order
-            Order order = new Order(userId, totalPrice, items);
+            OrderDTO order = new OrderDTO(userId, totalPrice, items);
 
             orderService.addOrder(order);
             response.sendRedirect("orderplaced.jsp");
@@ -114,7 +116,7 @@ public class OrderServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
-            List<Order> orders = orderService.getAllOrders();
+            List<OrderDTO> orders = orderService.getAllOrders();
             request.setAttribute("orders", orders);
             RequestDispatcher dispatcher = request.getRequestDispatcher("/orders.jsp");
             dispatcher.forward(request, response);
