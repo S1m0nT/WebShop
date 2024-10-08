@@ -1,6 +1,7 @@
 package com.webshop.controller.servlets.staff;
 
 import com.webshop.model.order.Order;
+import com.webshop.model.order.OrderDTO;
 import com.webshop.model.order.OrderService;
 import com.webshop.model.order.OrderServiceImpl;
 import jakarta.servlet.ServletException;
@@ -23,7 +24,7 @@ public class StaffManageOrdersServlet extends HttpServlet {
             throws ServletException, IOException {
 
         try {
-            List<Order> orders = orderService.getAllOrders();
+            List<OrderDTO> orders = orderService.getAllOrders();
             request.setAttribute("orders", orders);
             request.getRequestDispatcher("/orders.jsp").forward(request, response);
         } catch (SQLException e) {

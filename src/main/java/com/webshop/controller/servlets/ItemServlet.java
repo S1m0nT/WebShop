@@ -76,7 +76,7 @@ public class ItemServlet extends HttpServlet {
             int id = Integer.parseInt(request.getParameter("id"));
             String name = request.getParameter("name");
             String description = request.getParameter("description");
-            String category = request.getParameter( "category" );
+            String category = request.getParameter("category");
             double price = Double.parseDouble(request.getParameter("price"));
             int stock = Integer.parseInt(request.getParameter("stock"));
 
